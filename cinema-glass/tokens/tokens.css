@@ -1,0 +1,161 @@
+/* ============================================================
+   Cinema Glass — Design Tokens
+   电影感深色大屏 + 液态玻璃
+   参考：Rondesignlab / Vexto Telemetry, Quaylo Port Ops
+   ============================================================ */
+
+:root {
+  /* ---------- 1. 表面 Surface ----------
+     不用纯黑。最深一级 #08090A，往上是带一点点冷的深灰阶。 */
+  --cg-surface-void: #08090a;      /* 页面最底，几乎黑 */
+  --cg-surface-base: #0d0f10;      /* 大区块底 */
+  --cg-surface-raised: #141617;    /* 卡片底（不透明场景） */
+  --cg-surface-sunken: #050606;    /* 凹陷/分隔槽 */
+
+  /* ---------- 2. 玻璃 Glass ----------
+     玻璃 = 半透明白 + 模糊 + 内高光边。
+     三档强度：subtle 用于大面积容器，regular 用于主面板，strong 用于浮层。 */
+  --cg-glass-subtle-bg: rgba(255, 255, 255, 0.02);
+  --cg-glass-subtle-blur: 8px;
+  --cg-glass-regular-bg: rgba(255, 255, 255, 0.055);
+  --cg-glass-regular-blur: 24px;
+  --cg-glass-strong-bg: rgba(255, 255, 255, 0.11);
+  --cg-glass-strong-blur: 40px;
+
+  /* 玻璃上的描边与内高光：顶部亮、底部暗，模拟一片玻璃的边缘受光 */
+  --cg-glass-border: rgba(255, 255, 255, 0.10);
+  --cg-glass-border-strong: rgba(255, 255, 255, 0.18);
+  --cg-glass-inner-light: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --cg-glass-inner-dark: inset 0 -1px 0 rgba(0, 0, 0, 0.28);
+
+  /* 玻璃外投影：大范围、低不透明度，让玻璃"浮起来"而不是"贴上去" */
+  --cg-glass-shadow: 0 24px 64px -16px rgba(0, 0, 0, 0.72),
+                     0 2px 8px rgba(0, 0, 0, 0.36);
+  --cg-glass-shadow-lg: 0 40px 96px -24px rgba(0, 0, 0, 0.82),
+                        0 4px 16px rgba(0, 0, 0, 0.44);
+
+  /* ---------- 3. 前景 Foreground ----------
+     白不是纯白。#F2F3F2 带极淡暖调，比 #FFF 在大屏上更耐看。 */
+  --cg-fg-primary: #f2f3f2;
+  --cg-fg-secondary: rgba(242, 243, 242, 0.62);
+  --cg-fg-tertiary: rgba(242, 243, 242, 0.38);
+  --cg-fg-quaternary: rgba(242, 243, 242, 0.22);
+
+  /* ---------- 4. 数据色 Data ----------
+     单色主义的强调：
+     - signal 巨大利害值/选择态
+     - live 在线/正常
+     - alert 离线/异常
+     - route 路径线（比 primary 更淡，避免抢戏）
+     - amber 次要强调（市场、时间轴刻度） */
+  --cg-data-signal: #ffffff;
+  --cg-data-live: #4ade80;
+  --cg-data-live-dim: rgba(74, 222, 128, 0.14);
+  --cg-data-alert: #ef4444;
+  --cg-data-alert-dim: rgba(239, 68, 68, 0.14);
+  --cg-data-route: rgba(255, 255, 255, 0.45);
+  --cg-data-route-dim: rgba(255, 255, 255, 0.16);
+  --cg-data-amber: #f0a13c;
+  --cg-data-amber-dim: rgba(240, 161, 60, 0.16);
+
+  /* ---------- 5. 线 Line ----------
+     所有分割线都用 1px + 极低透明度，靠"几乎没有"来显精致。 */
+  --cg-line-hairline: rgba(255, 255, 255, 0.06);
+  --cg-line-soft: rgba(255, 255, 255, 0.10);
+  --cg-line-mid: rgba(255, 255, 255, 0.16);
+  --cg-line-strong: rgba(255, 255, 255, 0.26);
+
+  /* ---------- 6. 间距 Spacing ----------
+     8px 基准。大屏整体尺度比后台大，基础留白翻倍使用。 */
+  --cg-space-1: 4px;
+  --cg-space-2: 8px;
+  --cg-space-3: 12px;
+  --cg-space-4: 16px;
+  --cg-space-5: 24px;
+  --cg-space-6: 32px;
+  --cg-space-7: 48px;
+  --cg-space-8: 64px;
+  --cg-space-9: 96px;
+
+  /* ---------- 7. 圆角 Radius ----------
+     大屏用大圆角。浮层 24–28，药丸全满。 */
+  --cg-radius-sm: 8px;
+  --cg-radius-md: 14px;
+  --cg-radius-lg: 20px;
+  --cg-radius-xl: 28px;
+  --cg-radius-2xl: 36px;
+  --cg-radius-pill: 999px;
+
+  /* ---------- 8. 字体 Typography ----------
+     display 用极细字重，是这套风格的灵魂。
+     Latin 优先 Inter / SF，中文自动落到系统黑体。 */
+  --cg-font-sans: "Inter", "SF Pro Display", -apple-system,
+                  "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+                  "Microsoft YaHei", sans-serif;
+  --cg-font-mono: "JetBrains Mono", "SF Mono", "Cascadia Code",
+                  Consolas, monospace;
+
+  --cg-weight-thin: 100;
+  --cg-weight-light: 200;
+  --cg-weight-regular: 300;
+  --cg-weight-medium: 400;
+  --cg-weight-semibold: 500;
+
+  /* 大屏基准字号：1920×1080 设计稿 */
+  --cg-text-hero: 96px;   /* 主 KPI 巨字 */
+  --cg-text-display: 64px;
+  --cg-text-metric: 44px; /* 卡片内数值 */
+  --cg-text-xl: 28px;
+  --cg-text-lg: 20px;
+  --cg-text-md: 16px;
+  --cg-text-sm: 13px;
+  --cg-text-xs: 11px;
+  --cg-text-micro: 9px;   /* 全大写标签 */
+
+  --cg-leading-tight: 1.02;
+  --cg-leading-snug: 1.2;
+  --cg-leading-normal: 1.5;
+
+  /* 全大写微标签的字距：拉开来才有仪表盘味道 */
+  --cg-tracking-micro: 0.14em;
+  --cg-tracking-wide: 0.06em;
+  --cg-tracking-tight: -0.02em;
+
+  /* ---------- 9. 动效 Motion ----------
+     电影感的关键：慢、缓、有惯性。禁用弹跳。 */
+  --cg-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --cg-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --cg-duration-fast: 180ms;
+  --cg-duration-base: 320ms;
+  --cg-duration-slow: 640ms;
+  --cg-duration-cinema: 1200ms;
+
+  /* ---------- 10. 层级 Z-index ---------- */
+  --cg-z-base: 0;
+  --cg-z-map: 10;
+  --cg-z-overlay: 20;
+  --cg-z-glass: 30;
+  --cg-z-float: 40;
+  --cg-z-topbar: 50;
+  --cg-z-modal: 60;
+}
+
+/* ============================================================
+   大屏缩放：设计稿 1920×1080，等比缩放到容器
+   用法：<div class="cg-stage"> 内放 1920×1080 的画布
+   由 js/cinema-glass.js 的 fitStage() 写入 --cg-scale
+   ============================================================ */
+:root {
+  --cg-design-width: 1920;
+  --cg-design-height: 1080;
+  --cg-scale: 1;
+}
+
+/* 降级：不支持 backdrop-filter 时用更实的底色，避免文字不可读 */
+@supports not (backdrop-filter: blur(1px)) {
+  :root {
+    --cg-glass-subtle-bg: rgba(24, 26, 27, 0.86);
+    --cg-glass-regular-bg: rgba(28, 30, 31, 0.90);
+    --cg-glass-strong-bg: rgba(32, 34, 35, 0.94);
+  }
+}

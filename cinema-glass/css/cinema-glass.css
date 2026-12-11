@@ -1,0 +1,1125 @@
+/* ============================================================
+   Cinema Glass — Components
+   依赖 tokens/tokens.css
+   全部使用 cg- 前缀，无外部依赖
+   ============================================================ */
+
+/* ============================================================
+   0. 基底 Base
+   ============================================================ */
+
+/* 统一盒模型：大屏画布用 padding 时不会被撑大 */
+.cg-app,
+.cg-app *,
+.cg-app *::before,
+.cg-app *::after {
+  box-sizing: border-box;
+}
+
+.cg-app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--cg-surface-void);
+  color: var(--cg-fg-primary);
+  font-family: var(--cg-font-sans);
+  font-weight: var(--cg-weight-regular);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* 电影感底噪：极淡的胶片颗粒，避免大面积深色显得"塑料" */
+.cg-app::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* 暗角：四周压暗，把视线收向中心。这是"cinematic"最省事的一招 */
+.cg-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    radial-gradient(ellipse 120% 90% at 50% 45%,
+      transparent 40%,
+      rgba(0, 0, 0, 0.45) 100%);
+}
+
+/* ============================================================
+   1. 舞台缩放 Stage
+   1920×1080 设计稿等比缩放到视口
+   ============================================================ */
+
+.cg-stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--cg-surface-void);
+}
+
+/* 画布固定 1920×1080，靠 left/top 50% + translate 精确居中。
+   不用 grid/flex 居中：元素比容器大时，浏览器会把 center 降级成 start，导致偏到一边。 */
+.cg-canvas {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1920px;
+  height: 1080px;
+  flex: none;
+  overflow: hidden;
+  background: var(--cg-surface-void);
+  transform: translate(-50%, -50%) scale(var(--cg-scale));
+  transform-origin: center center;
+  will-change: transform;
+}
+
+/* ============================================================
+   2. 玻璃 Glass
+   ============================================================ */
+
+.cg-glass {
+  position: relative;
+  border-radius: var(--cg-radius-xl);
+  background: var(--cg-glass-regular-bg);
+  border: 1px solid var(--cg-glass-border);
+  box-shadow: var(--cg-glass-inner-light),
+              var(--cg-glass-inner-dark),
+              var(--cg-glass-shadow);
+  -webkit-backdrop-filter: blur(var(--cg-glass-regular-blur)) saturate(1.25);
+  backdrop-filter: blur(var(--cg-glass-regular-blur)) saturate(1.25);
+  isolation: isolate;
+}
+
+/* 玻璃表面的一层极淡斜向高光，模拟光扫过玻璃 */
+.cg-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.10) 0%,
+    rgba(255, 255, 255, 0.02) 28%,
+    transparent 55%
+  );
+  opacity: 0.9;
+}
+
+.cg-glass--subtle {
+  background: var(--cg-glass-subtle-bg);
+  -webkit-backdrop-filter: blur(var(--cg-glass-subtle-blur)) saturate(1.15);
+  backdrop-filter: blur(var(--cg-glass-subtle-blur)) saturate(1.15);
+  box-shadow: var(--cg-glass-inner-light), var(--cg-glass-shadow);
+}
+
+.cg-glass--strong {
+  background: var(--cg-glass-strong-bg);
+  border-color: var(--cg-glass-border-strong);
+  -webkit-backdrop-filter: blur(var(--cg-glass-strong-blur)) saturate(1.4);
+  backdrop-filter: blur(var(--cg-glass-strong-blur)) saturate(1.4);
+  box-shadow: var(--cg-glass-inner-light),
+              var(--cg-glass-inner-dark),
+              var(--cg-glass-shadow-lg);
+}
+
+/* 无模糊版本：用于需要极致性能或叠在纯色上的场景 */
+.cg-glass--flat {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+/* 玻璃面板内容区 */
+.cg-panel {
+  display: flex;
+  flex-direction: column;
+  padding: var(--cg-space-5) var(--cg-space-5) var(--cg-space-5);
+  gap: var(--cg-space-4);
+  min-height: 0;
+}
+
+.cg-panel--tight { padding: var(--cg-space-4); }
+.cg-panel--loose { padding: var(--cg-space-6); }
+
+/* 面板头 */
+.cg-panel__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--cg-space-4);
+  flex: none;
+}
+
+.cg-panel__title {
+  font-size: var(--cg-text-md);
+  font-weight: var(--cg-weight-medium);
+  letter-spacing: var(--cg-tracking-tight);
+  color: var(--cg-fg-primary);
+  line-height: var(--cg-leading-snug);
+  margin: 0;
+}
+
+.cg-panel__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  position: relative;
+}
+
+/* 面板右上角的下钻箭头 */
+.cg-panel__action {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--cg-radius-pill);
+  border: 1px solid var(--cg-line-soft);
+  color: var(--cg-fg-tertiary);
+  cursor: pointer;
+  transition: color var(--cg-duration-fast) var(--cg-ease-out),
+              border-color var(--cg-duration-fast) var(--cg-ease-out),
+              background var(--cg-duration-fast) var(--cg-ease-out);
+  background: transparent;
+}
+
+.cg-panel__action:hover {
+  color: var(--cg-fg-primary);
+  border-color: var(--cg-line-strong);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* ============================================================
+   3. 文字工具 Text Utilities
+   ============================================================ */
+
+/* 全大写微标签：仪表盘的"编号感"来源 */
+.cg-label {
+  font-size: var(--cg-text-micro);
+  font-weight: var(--cg-weight-medium);
+  letter-spacing: var(--cg-tracking-micro);
+  text-transform: uppercase;
+  color: var(--cg-fg-tertiary);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.cg-label--bright { color: var(--cg-fg-secondary); }
+
+/* 巨型 KPI 数字：极细字重 + 紧行高 */
+.cg-metric {
+  font-family: var(--cg-font-sans);
+  font-size: var(--cg-text-metric);
+  font-weight: var(--cg-weight-thin);
+  letter-spacing: var(--cg-tracking-tight);
+  line-height: var(--cg-leading-tight);
+  color: var(--cg-fg-primary);
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  align-items: baseline;
+  gap: 0.18em;
+}
+
+.cg-metric--hero { font-size: var(--cg-text-hero); }
+.cg-metric--display { font-size: var(--cg-text-display); }
+.cg-metric--sm { font-size: var(--cg-text-xl); }
+
+/* 单位/后缀：缩小、降透明度、向上提一点 */
+.cg-metric__unit {
+  font-size: 0.34em;
+  font-weight: var(--cg-weight-regular);
+  color: var(--cg-fg-secondary);
+  letter-spacing: 0;
+}
+
+.cg-metric__caption {
+  font-size: var(--cg-text-sm);
+  font-weight: var(--cg-weight-regular);
+  color: var(--cg-fg-tertiary);
+  margin-top: var(--cg-space-2);
+}
+
+/* 等宽数字，用于表格和实时刷新，避免跳动 */
+.cg-num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.cg-mono {
+  font-family: var(--cg-font-mono);
+  font-size: var(--cg-text-xs);
+  letter-spacing: 0.04em;
+  color: var(--cg-fg-tertiary);
+}
+
+/* ============================================================
+   4. 分段药丸 Segmented Pills
+   Vexto 那排 24 Bus / 100 Taxi 的核心组件
+   ============================================================ */
+
+.cg-segmented {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 5px;
+  border-radius: var(--cg-radius-pill);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--cg-line-hairline);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  max-width: 100%;
+}
+
+.cg-segmented__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42em;
+  padding: 9px 16px;
+  border-radius: var(--cg-radius-pill);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--cg-fg-secondary);
+  font-family: inherit;
+  font-size: var(--cg-text-sm);
+  font-weight: var(--cg-weight-regular);
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--cg-duration-base) var(--cg-ease-out);
+}
+
+.cg-segmented__item:hover {
+  color: var(--cg-fg-primary);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* 选中：浅灰实心，不加彩色。这是这套风格的克制之处 */
+.cg-segmented__item[aria-selected="true"],
+.cg-segmented__item.is-active {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: var(--cg-glass-border);
+  color: var(--cg-fg-primary);
+  box-shadow: var(--cg-glass-inner-light), 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* 药丸内的数值：比标签更亮更粗 */
+.cg-segmented__count {
+  font-weight: var(--cg-weight-medium);
+  color: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 紧凑变体：容器窄（如 400px 侧栏）时用，保证一排放得下 */
+.cg-segmented--compact { flex-wrap: nowrap; gap: 2px; padding: 4px; }
+
+.cg-segmented--compact .cg-segmented__item {
+  padding: 8px 11px;
+  font-size: var(--cg-text-xs);
+  gap: 0.32em;
+}
+
+/* ============================================================
+   5. 标签 Tag / Badge
+   ============================================================ */
+
+.cg-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--cg-radius-pill);
+  font-size: var(--cg-text-xs);
+  font-weight: var(--cg-weight-medium);
+  letter-spacing: 0.02em;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--cg-line-soft);
+  color: var(--cg-fg-secondary);
+  white-space: nowrap;
+}
+
+.cg-tag--live {
+  color: var(--cg-data-live);
+  background: var(--cg-data-live-dim);
+  border-color: rgba(74, 222, 128, 0.24);
+}
+
+.cg-tag--alert {
+  color: var(--cg-data-alert);
+  background: var(--cg-data-alert-dim);
+  border-color: rgba(239, 68, 68, 0.24);
+}
+
+.cg-tag--amber {
+  color: var(--cg-data-amber);
+  background: var(--cg-data-amber-dim);
+  border-color: rgba(240, 161, 60, 0.24);
+}
+
+/* 状态点 */
+.cg-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+.cg-dot--pulse {
+  animation: cg-pulse 2.4s var(--cg-ease-in-out) infinite;
+}
+
+@keyframes cg-pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 currentColor; }
+  50%      { opacity: 0.55; box-shadow: 0 0 0 4px transparent; }
+}
+
+/* ============================================================
+   6. 统计行 Stat Row
+   左侧图标/状态点，中间数值，右侧标签
+   ============================================================ */
+
+.cg-stat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cg-space-3);
+  padding: var(--cg-space-3) 0;
+  border-bottom: 1px solid var(--cg-line-hairline);
+}
+
+.cg-stat:last-child { border-bottom: none; }
+
+.cg-stat__label {
+  font-size: var(--cg-text-sm);
+  color: var(--cg-fg-secondary);
+}
+
+.cg-stat__value {
+  font-size: var(--cg-text-lg);
+  font-weight: var(--cg-weight-thin);
+  color: var(--cg-fg-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================
+   7. 路线图 Route Map 覆盖层
+   白色细线 + 虚线路径，压在卫星图上
+   ============================================================ */
+
+.cg-route-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--cg-z-map);
+}
+
+.cg-route-layer svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* 已走过的路径：实线，亮 */
+.cg-route-path {
+  fill: none;
+  stroke: var(--cg-data-route);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* 未走过的路径：虚线，暗 */
+.cg-route-path--planned {
+  stroke: var(--cg-data-route-dim);
+  stroke-dasharray: 4 6;
+}
+
+/* 路径流光：沿路径流动的高亮段 */
+.cg-route-flow {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 40 400;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.8));
+  animation: cg-flow 4s linear infinite;
+}
+
+@keyframes cg-flow {
+  from { stroke-dashoffset: 440; }
+  to   { stroke-dashoffset: 0; }
+}
+
+/* 站点圆点 */
+.cg-route-node {
+  fill: var(--cg-surface-void);
+  stroke: rgba(255, 255, 255, 0.9);
+  stroke-width: 1.5;
+}
+
+.cg-route-node--active {
+  fill: #ffffff;
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.9));
+}
+
+/* 站点外环脉冲 */
+.cg-route-ring {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.5);
+  stroke-width: 1;
+  transform-origin: center;
+  animation: cg-ring 3s var(--cg-ease-out) infinite;
+}
+
+@keyframes cg-ring {
+  0%   { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+/* ============================================================
+   8. 车辆线稿卡 Vehicle Card
+   Vexto 的 Bus 6023 卡：线稿车图 + 状态 + GPS/LTE
+   ============================================================ */
+
+.cg-vehicle {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cg-space-3);
+  padding: var(--cg-space-4);
+  border-radius: var(--cg-radius-lg);
+  background: var(--cg-glass-regular-bg);
+  border: 1px solid var(--cg-glass-border);
+  box-shadow: var(--cg-glass-inner-light), 0 16px 40px -12px rgba(0, 0, 0, 0.7);
+  -webkit-backdrop-filter: blur(var(--cg-glass-regular-blur)) saturate(1.3);
+  backdrop-filter: blur(var(--cg-glass-regular-blur)) saturate(1.3);
+  overflow: hidden;
+  position: relative;
+  transition: transform var(--cg-duration-base) var(--cg-ease-out),
+              border-color var(--cg-duration-base) var(--cg-ease-out);
+}
+
+.cg-vehicle:hover {
+  transform: translateY(-2px);
+  border-color: var(--cg-glass-border-strong);
+}
+
+.cg-vehicle__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--cg-space-2);
+}
+
+.cg-vehicle__id {
+  font-size: var(--cg-text-lg);
+  font-weight: var(--cg-weight-light);
+  letter-spacing: var(--cg-tracking-tight);
+  color: var(--cg-fg-primary);
+  line-height: 1.1;
+}
+
+.cg-vehicle__time {
+  font-family: var(--cg-font-mono);
+  font-size: var(--cg-text-micro);
+  color: var(--cg-fg-quaternary);
+  letter-spacing: 0.06em;
+  margin-top: 4px;
+}
+
+/* 线稿车图：白色描边，对底图是半透明质感 */
+.cg-vehicle__art {
+  width: 100%;
+  height: auto;
+  display: block;
+  opacity: 0.5;
+  color: #ffffff;
+}
+
+.cg-vehicle__art svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.cg-vehicle__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cg-space-2);
+  padding-top: var(--cg-space-3);
+  border-top: 1px solid var(--cg-line-hairline);
+}
+
+.cg-vehicle__signals {
+  display: flex;
+  align-items: center;
+  gap: var(--cg-space-3);
+  font-family: var(--cg-font-mono);
+  font-size: var(--cg-text-micro);
+  color: var(--cg-fg-tertiary);
+  letter-spacing: 0.05em;
+}
+
+/* ============================================================
+   9. 图表 Chart
+   纯 CSS / 内联 SVG，不依赖图表库
+   ============================================================ */
+
+/* 面积折线图容器 */
+.cg-chart {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.cg-chart svg { width: 100%; height: 100%; overflow: visible; }
+
+/* 折线：细白线 */
+.cg-chart__line {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.cg-chart__line--dim { stroke: rgba(255, 255, 255, 0.28); }
+
+/* 面积：极淡渐变，几乎看不出来但让线"站得住" */
+.cg-chart__area { fill: url(#cgAreaGrad); }
+
+/* 网格线：只留水平 */
+.cg-chart__grid {
+  stroke: rgba(255, 255, 255, 0.055);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+/* 目标线：虚线 */
+.cg-chart__target {
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 1;
+  stroke-dasharray: 3 5;
+  vector-effect: non-scaling-stroke;
+}
+
+/* 数据点 */
+.cg-chart__point {
+  fill: var(--cg-surface-void);
+  stroke: #ffffff;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.cg-chart__point--amber { stroke: var(--cg-data-amber); fill: var(--cg-data-amber); }
+
+/* 坐标轴文字 */
+.cg-chart__axis {
+  font-family: var(--cg-font-mono);
+  font-size: 9px;
+  fill: rgba(242, 243, 242, 0.32);
+  letter-spacing: 0.04em;
+}
+
+/* 柱状图：竖直渐变柱，顶亮底透 */
+.cg-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  height: 100%;
+  padding-top: var(--cg-space-3);
+}
+
+.cg-bars__col {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--cg-space-2);
+  height: 100%;
+  min-width: 0;
+}
+
+.cg-bars__bar {
+  width: 100%;
+  border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.18) 100%
+  );
+  min-height: 4px;
+  transition: height var(--cg-duration-slow) var(--cg-ease-out);
+  position: relative;
+}
+
+/* 柱顶高光 */
+.cg-bars__bar::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 2px;
+}
+
+.cg-bars__bar--dim {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+}
+
+.cg-bars__bar--accent {
+  background: linear-gradient(
+    180deg,
+    var(--cg-data-amber) 0%,
+    rgba(240, 161, 60, 0.12) 100%
+  );
+}
+
+.cg-bars__label {
+  font-family: var(--cg-font-mono);
+  font-size: 9px;
+  color: var(--cg-fg-quaternary);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+/* ============================================================
+   10. 环形仪表 Gauge
+   ============================================================ */
+
+.cg-gauge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.cg-gauge svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+
+.cg-gauge__track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-width: 3;
+}
+
+.cg-gauge__value {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.45));
+  transition: stroke-dashoffset var(--cg-duration-cinema) var(--cg-ease-out);
+}
+
+.cg-gauge__center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 2px;
+  text-align: center;
+}
+
+/* ============================================================
+   11. 表格 Table
+   ============================================================ */
+
+.cg-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--cg-text-sm);
+}
+
+.cg-table thead th {
+  font-size: var(--cg-text-micro);
+  font-weight: var(--cg-weight-medium);
+  letter-spacing: var(--cg-tracking-micro);
+  text-transform: uppercase;
+  color: var(--cg-fg-tertiary);
+  text-align: left;
+  padding: 0 0 var(--cg-space-3);
+  border-bottom: 1px solid var(--cg-line-soft);
+  font-family: var(--cg-font-sans);
+  white-space: nowrap;
+}
+
+.cg-table tbody td {
+  padding: var(--cg-space-3) 0;
+  border-bottom: 1px solid var(--cg-line-hairline);
+  color: var(--cg-fg-secondary);
+  font-variant-numeric: tabular-nums;
+  vertical-align: middle;
+}
+
+.cg-table tbody tr:last-child td { border-bottom: none; }
+
+.cg-table tbody tr {
+  transition: background var(--cg-duration-fast) var(--cg-ease-out);
+}
+
+.cg-table tbody tr:hover { background: rgba(255, 255, 255, 0.025); }
+
+.cg-table td:first-child { color: var(--cg-fg-primary); }
+
+.cg-table .cg-num { text-align: right; }
+
+/* 表格滚动区 */
+.cg-scroll {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+
+.cg-scroll::-webkit-scrollbar { width: 4px; }
+.cg-scroll::-webkit-scrollbar-track { background: transparent; }
+.cg-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 2px;
+}
+.cg-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* 滚动渐隐遮罩 */
+.cg-fade-bottom {
+  mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+}
+
+/* ============================================================
+   12. 顶栏 Topbar
+   ============================================================ */
+
+.cg-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cg-space-5);
+  padding: var(--cg-space-4) var(--cg-space-6);
+  position: relative;
+  z-index: var(--cg-z-topbar);
+}
+
+.cg-topbar__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--cg-space-3);
+  font-size: var(--cg-text-lg);
+  font-weight: var(--cg-weight-light);
+  letter-spacing: -0.01em;
+  color: var(--cg-fg-primary);
+}
+
+/* 品牌标记：斜线组，Vexto 的 logo 语言 */
+.cg-mark {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+
+.cg-mark svg { width: 100%; height: 100%; display: block; }
+
+/* 顶栏中间导航 */
+.cg-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--cg-space-5);
+}
+
+.cg-nav__item {
+  font-size: var(--cg-text-sm);
+  color: var(--cg-fg-tertiary);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--cg-duration-fast) var(--cg-ease-out);
+  padding: 6px 2px;
+  border-bottom: 1px solid transparent;
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  font-family: inherit;
+}
+
+.cg-nav__item:hover { color: var(--cg-fg-secondary); }
+
+.cg-nav__item.is-active {
+  color: var(--cg-fg-primary);
+  border-bottom-color: rgba(255, 255, 255, 0.5);
+}
+
+/* 顶栏右侧 */
+.cg-topbar__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--cg-space-4);
+}
+
+/* ============================================================
+   13. 玻璃坞 Dock
+   卫星图右下角那组玻璃图标按钮
+   ============================================================ */
+
+.cg-dock {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  border-radius: var(--cg-radius-pill);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--cg-glass-border);
+  box-shadow: var(--cg-glass-inner-light), var(--cg-glass-shadow);
+  -webkit-backdrop-filter: blur(32px) saturate(1.5);
+  backdrop-filter: blur(32px) saturate(1.5);
+}
+
+.cg-dock__btn {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--cg-radius-pill);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--cg-fg-secondary);
+  cursor: pointer;
+  transition: all var(--cg-duration-fast) var(--cg-ease-out);
+}
+
+.cg-dock__btn:hover {
+  background: rgba(255, 255, 255, 0.10);
+  color: var(--cg-fg-primary);
+}
+
+.cg-dock__btn.is-active {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: var(--cg-glass-border-strong);
+  color: var(--cg-fg-primary);
+  box-shadow: var(--cg-glass-inner-light);
+}
+
+.cg-dock__btn svg { width: 18px; height: 18px; }
+
+/* ============================================================
+   14. 列表项 List Item
+   ============================================================ */
+
+.cg-list { display: flex; flex-direction: column; gap: 2px; }
+
+.cg-item {
+  display: flex;
+  align-items: center;
+  gap: var(--cg-space-3);
+  padding: var(--cg-space-3);
+  border-radius: var(--cg-radius-md);
+  transition: background var(--cg-duration-fast) var(--cg-ease-out);
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.cg-item:hover { background: rgba(255, 255, 255, 0.035); }
+
+.cg-item.is-active {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--cg-line-hairline);
+}
+
+.cg-item__body { flex: 1 1 auto; min-width: 0; }
+
+.cg-item__title {
+  font-size: var(--cg-text-sm);
+  color: var(--cg-fg-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cg-item__sub {
+  font-size: var(--cg-text-xs);
+  color: var(--cg-fg-quaternary);
+  margin-top: 2px;
+  font-family: var(--cg-font-mono);
+  letter-spacing: 0.03em;
+}
+
+/* ============================================================
+   15. 进度条 Progress
+   ============================================================ */
+
+.cg-progress {
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.10);
+  overflow: hidden;
+}
+
+.cg-progress__fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg,
+    rgba(255, 255, 255, 0.45),
+    rgba(255, 255, 255, 0.95));
+  transition: width var(--cg-duration-slow) var(--cg-ease-out);
+}
+
+/* 刻度进度：Vexto 车辆卡底部那种竖线刻度 */
+.cg-ticks {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 14px;
+}
+
+/* 刻度宽度固定，避免在宽容器里被拉成横条 */
+.cg-ticks__tick {
+  flex: none;
+  width: 9px;
+  height: 6px;
+  border-radius: 1px;
+  background: rgba(255, 255, 255, 0.16);
+  transition: all var(--cg-duration-base) var(--cg-ease-out);
+}
+
+.cg-ticks__tick.is-on {
+  height: 14px;
+  background: rgba(255, 255, 255, 0.75);
+}
+
+/* 铺满变体：需要刻度撑满容器宽度时用（如车辆卡底部） */
+.cg-ticks--fill { width: 100%; }
+.cg-ticks--fill .cg-ticks__tick { flex: 1 1 0; width: auto; min-width: 4px; }
+
+/* ============================================================
+   16. 分隔 Divider
+   ============================================================ */
+
+.cg-divider {
+  height: 1px;
+  width: 100%;
+  background: var(--cg-line-hairline);
+  border: none;
+  margin: 0;
+}
+
+/* 带中心装饰的分隔（Vexto 那种两头虚线 + 中间小方块） */
+.cg-divider--ornament {
+  display: flex;
+  align-items: center;
+  gap: var(--cg-space-3);
+  height: 1px;
+  background: none;
+}
+
+.cg-divider--ornament::before,
+.cg-divider--ornament::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--cg-line-soft) 0 3px,
+    transparent 3px 7px
+  );
+}
+
+.cg-divider--ornament span {
+  width: 4px;
+  height: 4px;
+  background: var(--cg-data-amber);
+  flex: none;
+}
+
+/* ============================================================
+   17. 角落标记 Corner Marks
+   画面四角的小 L 形线，廉价但极有效的科技感
+   ============================================================ */
+
+.cg-corners {
+  position: absolute;
+  inset: var(--cg-space-4);
+  pointer-events: none;
+  z-index: var(--cg-z-overlay);
+}
+
+.cg-corners::before,
+.cg-corners::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: var(--cg-line-strong);
+  border-style: solid;
+}
+
+.cg-corners::before {
+  top: 0; left: 0;
+  border-width: 1px 0 0 1px;
+}
+
+.cg-corners::after {
+  bottom: 0; right: 0;
+  border-width: 0 1px 1px 0;
+}
+
+/* ============================================================
+   18. 工具类 Utilities
+   ============================================================ */
+
+.cg-row { display: flex; align-items: center; }
+.cg-row--between { justify-content: space-between; }
+.cg-row--end { justify-content: flex-end; }
+.cg-col { display: flex; flex-direction: column; }
+.cg-gap-1 { gap: var(--cg-space-1); }
+.cg-gap-2 { gap: var(--cg-space-2); }
+.cg-gap-3 { gap: var(--cg-space-3); }
+.cg-gap-4 { gap: var(--cg-space-4); }
+.cg-gap-5 { gap: var(--cg-space-5); }
+.cg-gap-6 { gap: var(--cg-space-6); }
+.cg-grow { flex: 1 1 auto; min-width: 0; min-height: 0; }
+.cg-none { flex: none; }
+.cg-muted { color: var(--cg-fg-tertiary); }
+.cg-muted-2 { color: var(--cg-fg-quaternary); }
+.cg-tabular { font-variant-numeric: tabular-nums; }
+
+/* 入场动画：错峰淡入上浮。给元素加 .cg-enter 和 style="--cg-delay:120ms" */
+.cg-enter {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: cg-enter var(--cg-duration-slow) var(--cg-ease-out) forwards;
+  animation-delay: var(--cg-delay, 0ms);
+}
+
+@keyframes cg-enter {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 尊重系统减弱动效偏好 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .cg-enter { opacity: 1; transform: none; }
+}
