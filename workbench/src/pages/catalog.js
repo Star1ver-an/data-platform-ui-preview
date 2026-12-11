@@ -288,7 +288,7 @@ const PAGE_PREPARE = (() => {
             <div class="wb-stack" style="gap:8px;margin-top:4px">
               ${[["站桩枪档案", true], ["站点费率档案", true], ["充电枪状态", true], ["充电订单统计", false]].map(([n, on]) => `
                 <label style="display:flex;align-items:center;gap:9px;font-size:12px;color:var(--cg-fg-secondary);cursor:pointer">
-                  <span style="width:13px;height:13px;border-radius:3px;border:1px solid ${on ? "rgba(255,255,255,.5)" : "var(--cg-line-soft)"};background:${on ? "rgba(255,255,255,.8)" : "transparent"};display:grid;place-items:center;color:#0a0b0c;flex:none">
+                  <span style="width:13px;height:13px;border-radius:3px;border:1px solid ${on ? "var(--cg-line-mid)" : "var(--cg-line-soft)"};background:${on ? "var(--cg-fg-primary)" : "transparent"};display:grid;place-items:center;color:var(--cg-surface-void);flex:none">
                     ${on ? UI.icon.check : ""}
                   </span>${n}
                 </label>`).join("")}
@@ -453,7 +453,7 @@ const PAGE_CATALOG = (() => {
     const piles = DEMO.buildHierarchy(selected);
     let rows = "";
 
-    rows += `<tr class="wb-table tbody"><td colspan="6" style="padding:9px 12px;background:rgba(255,255,255,.02)">
+    rows += `<tr class="wb-table tbody"><td colspan="6" style="padding:9px 12px;background:var(--cg-overlay-1)">
       <span style="font-size:11px;color:var(--cg-fg-tertiary)">${st.name}</span>
       <span style="font-family:var(--cg-font-mono);font-size:10px;color:var(--cg-fg-quaternary);margin-left:8px">${st.code}</span>
     </td></tr>`;
@@ -476,7 +476,7 @@ const PAGE_CATALOG = (() => {
       if (isOpenPile) {
         p.guns.forEach((g, gi) => {
           const gunOpen = openGun === `${pi}-${gi}`;
-          rows += `<tr class="wb-tree-row" data-gun="${pi}-${gi}" style="cursor:pointer;background:rgba(255,255,255,.016)">
+          rows += `<tr class="wb-tree-row" data-gun="${pi}-${gi}" style="cursor:pointer;background:var(--cg-overlay-1)">
             <td style="padding-left:48px">
               <span style="color:var(--cg-fg-secondary)">${g.name}</span>
               <span style="font-family:var(--cg-font-mono);font-size:10px;color:var(--cg-fg-quaternary);margin-left:7px">${g.code}</span>

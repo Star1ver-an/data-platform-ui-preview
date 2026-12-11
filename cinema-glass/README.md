@@ -1,8 +1,48 @@
 # Cinema Glass
 
-电影感深色大屏 + 液态玻璃的组件层。零依赖，纯 CSS 变量 + 原生 JS。
+电影感深色大屏 + 液态玻璃的组件层，附亮色主题。零依赖，纯 CSS 变量 + 原生 JS。
 
 灵感来自 [Rondesignlab 的 Vexto Telemetry](https://rondesignlab.com/cases/vexto-telemetry-transit-saas-dashboard-ux-ui-design) 与 [Quaylo Port Operations](https://www.behance.net/gallery/259200535/Quaylo-Port-Operations-Dashboard)。
+
+---
+
+## 双主题
+
+默认深色。加一个属性即可切亮色：
+
+```html
+<html data-theme="light">
+```
+
+或局部切换：
+
+```html
+<section data-theme="light">
+  <!-- 这一块用亮色主题 -->
+</section>
+```
+
+两套主题共用同一组令牌名，组件样式里**没有一处硬编码颜色**——全部走 `var(--cg-*)`。切换主题只是换令牌值。
+
+运行时切换：
+
+```js
+document.documentElement.setAttribute("data-theme", "light");
+```
+
+### 两种主题的设计差异
+
+| 维度 | 深色 | 亮色 |
+|---|---|---|
+| 表面 | `#08090A` 起，越深越底 | `#F4F5F6` 起，越白越浮 |
+| 叠加方向 | 叠**白**（overlay 1–6） | 叠**黑**（overlay 1–6） |
+| 玻璃不透明度 | 2% / 5.5% / 11% | 78% / 90% / 96% |
+| 前景文字 | `#F2F3F2`，次级降到 22% | `#101418`，次级只降到 56% |
+| 状态色 | 明亮（`#4ADE80` 绿） | 压暗（`#06663A` 绿） |
+| 阴影 | 大面积纯黑，撑起浮层 | 冷灰细阴影，避免脏污 |
+| 胶片颗粒 | 叠亮噪点 | 叠暗噪点（multiply） |
+
+亮色的关键约束：**前景不透明度必须比深色高**。深色底上 22% 的白刚好，白底上 22% 的黑基本看不见。所以 quaternary 从 22% 提到 60%。
 
 ---
 
@@ -64,14 +104,42 @@ cinema-glass/
 
 ## 玻璃三档
 
-| 类名 | 背景 | 模糊 | 适用 |
+| 类名 | 深色 | 亮色 | 适用 |
 |---|---|---|---|
-| `.cg-glass--subtle` | 2% 白 | 8px | 大面积容器 |
-| `.cg-glass` | 5.5% 白 | 24px | 主面板 |
-| `.cg-glass--strong` | 11% 白 | 40px | 浮层/弹层 |
-| `.cg-glass--flat` | 4.5% 白 | 无 | 性能敏感或纯色底 |
+| `.cg-glass--subtle` | 2% 白 / 8px | 78% 白 / 6px | 大面积容器、KPI 卡 |
+| `.cg-glass` | 5.5% 白 / 24px | 90% 白 / 16px | 主面板 |
+| `.cg-glass--strong` | 11% 白 / 40px | 96% 白 / 28px | 浮层 / 弹层 |
+| `.cg-glass--flat` | 3.5% 白 / 无模糊 | 80% 白 / 无模糊 | 性能敏感或纯色底 |
 
 三档都必须叠在**有内容的背景**上（卫星图、实景照、渐变地形），否则看不出效果。
+
+玻璃的三件套（缺一不可）：
+
+1. 半透明底色（`--cg-glass-*-bg`）
+2. 背景模糊（`backdrop-filter: blur()`）
+3. **内高光边**（`inset 0 1px 0 rgba(255,255,255,.16)`）
+
+少了第 3 条，玻璃就变成灰塑料。
+
+---
+
+## 叠加层令牌
+
+组件里所有「在底色上再叠一层」的地方（hover、选中、输入框、标签）都用这组，不写死 rgba：
+
+| 令牌 | 深色（叠白） | 用途 |
+|---|---|---|
+| `--cg-overlay-1` | 2.2% | 表格 hover、凹陷 |
+| `--cg-overlay-2` | 3.5% | 输入框、次级按钮 |
+| `--cg-overlay-3` | 5.5% | 标签、卡片 |
+| `--cg-overlay-4` | 8.5% | 选中态、药丸容器 |
+| `--cg-overlay-5` | 13% | 选中项实心 |
+| `--cg-overlay-6` | 22% | 描边高亮 |
+
+亮色主题里这六个值全部反向（改成叠黑）。**这是双主题能成立的核心**——改这一组，整套组件自动反转明暗关系。
+
+同理还有图表专用的一组：`--cg-viz-line` / `--cg-viz-grid` / `--cg-viz-bar` / `--cg-viz-axis` 等，深色是浅色线条，亮色是深色线条。
+
 
 ---
 

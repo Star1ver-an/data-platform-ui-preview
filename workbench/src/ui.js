@@ -204,8 +204,8 @@ const UI = (() => {
         <svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" style="width:100%;height:${Math.round(h * 0.9)}px">
           <defs>
             <linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="rgba(255,255,255,0.15)"/>
-              <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+              <stop offset="0%" stop-color="var(--cg-overlay-6)"/>
+              <stop offset="100%" stop-color="transparent"/>
             </linearGradient>
           </defs>
           ${grid}
@@ -314,7 +314,7 @@ const UI = (() => {
         : it.color === "bad" ? "rgba(239,68,68,.6)"
         : it.color === "warn" ? "rgba(240,161,60,.62)"
         : it.color === "info" ? "rgba(143,179,201,.6)"
-        : "rgba(255,255,255,.5)";
+        : "var(--cg-viz-bar)";
       return `<div class="wb-dist__row">
         <span class="wb-dist__name">${it.label}</span>
         <span class="wb-dist__bar"><span class="wb-dist__fill" style="width:${pct}%;background:${color}"></span></span>

@@ -423,8 +423,8 @@ const PAGE_PROVISION = (() => {
             <div style="display:flex;align-items:center;gap:14px;margin-bottom:9px">
               <div style="font-size:10.5px;color:var(--cg-fg-quaternary);letter-spacing:.06em">按小时对照 · 订单总额（元）</div>
               <div class="wb-legend" style="margin-left:auto">
-                <span class="wb-legend__item"><span class="wb-legend__swatch" style="background:rgba(255,255,255,.7)"></span>${p.selectedDay.slice(5)}</span>
-                <span class="wb-legend__item"><span class="wb-legend__swatch" style="background:rgba(255,255,255,.2)"></span>${p.compareDay.slice(5)}</span>
+                <span class="wb-legend__item"><span class="wb-legend__swatch" style="background:var(--cg-viz-bar)"></span>${p.selectedDay.slice(5)}</span>
+                <span class="wb-legend__item"><span class="wb-legend__swatch" style="background:var(--cg-viz-bar-dim)"></span>${p.compareDay.slice(5)}</span>
               </div>
             </div>
             ${UI.barChart(p.hourly.map(r => r.selAmount || 0), {

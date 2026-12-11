@@ -211,7 +211,7 @@ const PAGE_SETTINGS = (() => {
       </div>
 
       <div class="wb-grid wb-grid--2" style="gap:12px">
-        <div style="padding:12px;border:1px solid var(--cg-line-hairline);border-radius:var(--cg-radius-sm);background:rgba(255,255,255,.014)">
+        <div style="padding:12px;border:1px solid var(--cg-line-hairline);border-radius:var(--cg-radius-sm);background:var(--cg-overlay-1)">
           <div style="font-size:11px;color:var(--cg-fg-secondary);margin-bottom:9px">主动查询</div>
           <div class="wb-field" style="margin-bottom:8px">
             <span class="wb-field__label" style="font-size:10px">请求地址</span>
@@ -222,7 +222,7 @@ const PAGE_SETTINGS = (() => {
             <div class="wb-input" style="display:flex;align-items:center;font-family:var(--cg-font-mono);font-size:10px;height:26px;color:var(--cg-fg-quaternary)">••••••••3f7a</div>
           </div>
         </div>
-        <div style="padding:12px;border:1px solid var(--cg-line-hairline);border-radius:var(--cg-radius-sm);background:rgba(255,255,255,.014)">
+        <div style="padding:12px;border:1px solid var(--cg-line-hairline);border-radius:var(--cg-radius-sm);background:var(--cg-overlay-1)">
           <div style="font-size:11px;color:var(--cg-fg-secondary);margin-bottom:9px">接收回调</div>
           <div class="wb-field" style="margin-bottom:8px">
             <span class="wb-field__label" style="font-size:10px">回调路径</span>
@@ -339,7 +339,7 @@ const PAGE_CONNECTIONS = (() => {
             w: 480, h: 148, labels: DEMO.DAYS.map(d => d.slice(3)), accentLast: true,
           })}
           <div class="wb-legend" style="margin-top:10px">
-            <span class="wb-legend__item"><span class="wb-legend__swatch" style="background:rgba(255,255,255,.55)"></span>调用次数</span>
+            <span class="wb-legend__item"><span class="wb-legend__swatch" style="background:var(--cg-viz-bar)"></span>调用次数</span>
             <span class="wb-legend__item"><span class="wb-legend__swatch" style="background:var(--cg-data-amber)"></span>今日</span>
           </div>`, {})}
       </div>
@@ -356,20 +356,16 @@ const PAGE_LOGIN = (() => {
   function render() {
     return `
       <div style="position:fixed;inset:0;display:grid;place-items:center;z-index:5;overflow:hidden">
-        <div class="sat-bg" style="position:absolute;inset:0;
-          background:
-            radial-gradient(ellipse 52% 46% at 62% 34%, rgba(56,72,58,.42), transparent 66%),
-            radial-gradient(ellipse 44% 40% at 30% 72%, rgba(38,50,66,.4), transparent 62%),
-            radial-gradient(ellipse 130% 110% at 50% 50%, #0d1015 0%, #07080a 70%, #050506 100%);"></div>
+        <div class="sat-bg" style="position:absolute;inset:0;background:var(--wb-login-bg);"></div>
         <div style="position:absolute;inset:0;opacity:.4;
           background-image:
-            linear-gradient(rgba(255,255,255,.024) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255,255,255,.024) 1px, transparent 1px);
+            linear-gradient(var(--cg-line-hairline) 1px, transparent 1px),
+            linear-gradient(90deg, var(--cg-line-hairline) 1px, transparent 1px);
           background-size:64px 64px;"></div>
 
         <div style="position:relative;z-index:2;width:392px">
           <div style="display:flex;align-items:center;gap:10px;margin-bottom:26px">
-            <span style="width:26px;height:26px;color:#fff;display:block">${UI.logoMark}</span>
+            <span style="width:26px;height:26px;color:var(--cg-fg-primary);display:block">${UI.logoMark}</span>
             <div>
               <div style="font-size:14px;font-weight:500;color:var(--cg-fg-primary);letter-spacing:-.01em">场站数据交换平台</div>
               <div style="font-size:10.5px;color:var(--cg-fg-quaternary);margin-top:2px;letter-spacing:.03em">STATION DATA EXCHANGE</div>

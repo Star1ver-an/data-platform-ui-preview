@@ -40,6 +40,7 @@
   --cg-fg-secondary: rgba(242, 243, 242, 0.62);
   --cg-fg-tertiary: rgba(242, 243, 242, 0.38);
   --cg-fg-quaternary: rgba(242, 243, 242, 0.22);
+  --cg-fg-decorative: rgba(242, 243, 242, 0.14);
 
   /* ---------- 4. 数据色 Data ----------
      单色主义的强调：
@@ -64,6 +65,37 @@
   --cg-line-soft: rgba(255, 255, 255, 0.10);
   --cg-line-mid: rgba(255, 255, 255, 0.16);
   --cg-line-strong: rgba(255, 255, 255, 0.26);
+
+  /* ---------- 5b. 叠加层 Overlay ----------
+     组件里所有"在底色上叠一层"的地方都走这里。
+     深色主题 = 叠白；亮色主题 = 叠黑。
+     这是双主题能成立的关键：改这一组，整套组件自动反向。 */
+  --cg-overlay-1: rgba(255, 255, 255, 0.022);  /* 极淡：表格 hover / 凹陷 */
+  --cg-overlay-2: rgba(255, 255, 255, 0.035);  /* 轻：输入框 / 次级按钮 */
+  --cg-overlay-3: rgba(255, 255, 255, 0.055);  /* 中：标签 / 卡片 */
+  --cg-overlay-4: rgba(255, 255, 255, 0.085);  /* 强：选中态 / 药丸容器 */
+  --cg-overlay-5: rgba(255, 255, 255, 0.13);   /* 最强：选中项实心 */
+  --cg-overlay-6: rgba(255, 255, 255, 0.22);   /* 描边高亮 */
+
+  /* 高光与阴影：玻璃顶部受光、底部背光 */
+  --cg-highlight-top: rgba(255, 255, 255, 0.16);
+  --cg-highlight-sheen: rgba(255, 255, 255, 0.10);
+  --cg-shadow-inner-bottom: rgba(0, 0, 0, 0.28);
+
+  /* 数据可视化专用：图表线条/柱子在不透明底上的对比 */
+  --cg-viz-line: rgba(255, 255, 255, 0.85);
+  --cg-viz-line-dim: rgba(255, 255, 255, 0.28);
+  --cg-viz-grid: rgba(255, 255, 255, 0.055);
+  --cg-viz-target: rgba(255, 255, 255, 0.22);
+  --cg-viz-bar: rgba(255, 255, 255, 0.72);
+  --cg-viz-bar-dim: rgba(255, 255, 255, 0.24);
+  --cg-viz-dot-stroke: #ffffff;
+  --cg-viz-glow: rgba(255, 255, 255, 0.45);
+  --cg-viz-axis: rgba(242, 243, 242, 0.32);
+
+  /* 滚动条 */
+  --cg-scroll-thumb: rgba(255, 255, 255, 0.16);
+  --cg-scroll-thumb-hover: rgba(255, 255, 255, 0.28);
 
   /* ---------- 6. 间距 Spacing ----------
      8px 基准。大屏整体尺度比后台大，基础留白翻倍使用。 */
@@ -158,4 +190,143 @@
     --cg-glass-regular-bg: rgba(28, 30, 31, 0.90);
     --cg-glass-strong-bg: rgba(32, 34, 35, 0.94);
   }
+  [data-theme="light"] {
+    --cg-glass-subtle-bg: rgba(255, 255, 255, 0.86);
+    --cg-glass-regular-bg: rgba(255, 255, 255, 0.92);
+    --cg-glass-strong-bg: rgba(255, 255, 255, 0.96);
+  }
+}
+
+/* ============================================================
+   亮色主题 Light Theme
+   用法：<html data-theme="light">  或  <body data-theme="light">
+   设计逻辑与深色完全对称：
+   - 深色 = 深灰底 + 叠白
+   - 亮色 = 浅灰底 + 叠黑
+   不做纯白 #FFF 底：纯白会让玻璃失去层次，也没法体现"磨砂"。
+   ============================================================ */
+
+[data-theme="light"] {
+  /* ---------- 表面 ----------
+     最底 #F4F5F6（带一点冷灰），往上是纯白卡片。
+     这个方向是反的：深色主题"越深越底"，亮色主题"越白越浮"。 */
+  --cg-surface-void: #f4f5f6;      /* 页面最底，浅灰 */
+  --cg-surface-base: #fafbfb;      /* 大区块底 */
+  --cg-surface-raised: #ffffff;    /* 卡片底（不透明场景） */
+  --cg-surface-sunken: #eceeef;    /* 凹陷/分隔槽 */
+
+  /* ---------- 玻璃 ----------
+     亮色玻璃的逻辑和深色不同：深色靠"透出底色"，亮色靠"白卡片浮起"。
+     白底上叠半透明白会看不见，所以亮色透明度更高，层次靠阴影和描边建立。 */
+  --cg-glass-subtle-bg: rgba(255, 255, 255, 0.78);
+  --cg-glass-subtle-blur: 6px;
+  --cg-glass-regular-bg: rgba(255, 255, 255, 0.90);
+  --cg-glass-regular-blur: 16px;
+  --cg-glass-strong-bg: rgba(255, 255, 255, 0.96);
+  --cg-glass-strong-blur: 28px;
+
+  /* 亮色下描边要深一点才看得见，内高光用纯白、内阴影用极淡黑 */
+  --cg-glass-border: rgba(15, 23, 32, 0.08);
+  --cg-glass-border-strong: rgba(15, 23, 32, 0.14);
+  --cg-glass-inner-light: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --cg-glass-inner-dark: inset 0 -1px 0 rgba(15, 23, 32, 0.04);
+
+  /* 亮色投影必须很淡，否则会脏。用偏冷的灰而非纯黑 */
+  --cg-glass-shadow: 0 16px 40px -12px rgba(15, 23, 32, 0.10),
+                     0 2px 6px rgba(15, 23, 32, 0.04);
+  --cg-glass-shadow-lg: 0 28px 72px -18px rgba(15, 23, 32, 0.14),
+                        0 4px 12px rgba(15, 23, 32, 0.06);
+
+  /* ---------- 前景 ----------
+     不用纯黑。深墨蓝 #101418 比 #000 在浅底上更柔和。
+     注意不透明度比深色主题更高：浅底上深色文字需要更实，
+     否则 0.22 这种在深色下"恰到好处"的灰度放到白底上会几乎看不见。 */
+  /* 四级前景用于"次要但需要读"的信息（表头、编号、合计行）。
+     0.60 在纯白上约 4.6:1，刚好达标；再低就只能当装饰用了。 */
+  --cg-fg-primary: #101418;
+  --cg-fg-secondary: rgba(16, 20, 24, 0.80);
+  --cg-fg-tertiary: rgba(16, 20, 24, 0.64);
+  --cg-fg-quaternary: rgba(16, 20, 24, 0.60);
+
+  /* 纯装饰用（分隔符、序号、格线文字），不承担可读性 */
+  --cg-fg-decorative: rgba(16, 20, 24, 0.30);
+
+  /* ---------- 数据色 ----------
+     亮底上绿/红/橙要压暗，否则刺眼且对比不足。
+     这里比常规 Material 绿更暗：因为状态标签常放在同色浅底上，
+     需要文字与自己的底色之间也达到 4.5:1。 */
+  --cg-data-signal: #101418;
+  /* 绿色再压一级：#0a7d47 在自色 10% 浅底上只有 4.17，
+     这里取 #06663a 留出余量，确保所有同色底标签都过 4.5 */
+  --cg-data-live: #06663a;
+  --cg-data-live-dim: rgba(6, 102, 58, 0.10);
+  --cg-data-alert: #b3261e;
+  --cg-data-alert-dim: rgba(179, 38, 30, 0.09);
+  --cg-data-route: rgba(16, 20, 24, 0.42);
+  --cg-data-route-dim: rgba(16, 20, 24, 0.16);
+  --cg-data-amber: #8a4a00;
+  --cg-data-amber-dim: rgba(138, 74, 0, 0.10);
+
+  /* ---------- 线 ---------- */
+  --cg-line-hairline: rgba(15, 23, 32, 0.07);
+  --cg-line-soft: rgba(15, 23, 32, 0.11);
+  --cg-line-mid: rgba(15, 23, 32, 0.17);
+  --cg-line-strong: rgba(15, 23, 32, 0.28);
+
+  /* ---------- 叠加层：叠黑而非叠白 ---------- */
+  --cg-overlay-1: rgba(15, 23, 32, 0.022);
+  --cg-overlay-2: rgba(15, 23, 32, 0.035);
+  --cg-overlay-3: rgba(15, 23, 32, 0.055);
+  --cg-overlay-4: rgba(15, 23, 32, 0.075);
+  --cg-overlay-5: rgba(15, 23, 32, 0.11);
+  --cg-overlay-6: rgba(15, 23, 32, 0.20);
+
+  --cg-highlight-top: rgba(255, 255, 255, 0.95);
+  --cg-highlight-sheen: rgba(255, 255, 255, 0.60);
+  --cg-shadow-inner-bottom: rgba(15, 23, 32, 0.05);
+
+  /* ---------- 图表 ----------
+     亮底上线条要深，柱子用深灰渐变而非白渐变。 */
+  --cg-viz-line: rgba(16, 20, 24, 0.78);
+  --cg-viz-line-dim: rgba(16, 20, 24, 0.24);
+  --cg-viz-grid: rgba(15, 23, 32, 0.07);
+  --cg-viz-target: rgba(16, 20, 24, 0.20);
+  --cg-viz-bar: rgba(16, 20, 24, 0.62);
+  --cg-viz-bar-dim: rgba(16, 20, 24, 0.16);
+  --cg-viz-dot-stroke: #101418;
+  --cg-viz-glow: rgba(16, 20, 24, 0.12);
+  --cg-viz-axis: rgba(16, 20, 24, 0.36);
+
+  /* ---------- 滚动条 ---------- */
+  --cg-scroll-thumb: rgba(15, 23, 32, 0.16);
+  --cg-scroll-thumb-hover: rgba(15, 23, 32, 0.28);
+}
+
+/* 亮色下胶片颗粒与暗角要反过来：浅色上加白噪点、四周提亮 */
+[data-theme="light"] .cg-app::after {
+  opacity: 0.02;
+  mix-blend-mode: multiply;
+}
+
+[data-theme="light"] .cg-vignette {
+  background:
+    radial-gradient(ellipse 120% 90% at 50% 45%,
+      transparent 52%,
+      rgba(15, 23, 32, 0.05) 100%);
+}
+
+/* 亮色下玻璃表面的斜向高光要更实一点，否则白底上看不出来 */
+[data-theme="light"] .cg-glass::before {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(255, 255, 255, 0.30) 26%,
+    transparent 56%
+  );
+  opacity: 0.75;
+}
+
+/* 亮色下"无模糊"变体 */
+[data-theme="light"] .cg-glass--flat {
+  background: rgba(255, 255, 255, 0.80);
 }

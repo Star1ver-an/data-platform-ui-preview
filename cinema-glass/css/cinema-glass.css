@@ -107,8 +107,8 @@
   pointer-events: none;
   background: linear-gradient(
     145deg,
-    rgba(255, 255, 255, 0.10) 0%,
-    rgba(255, 255, 255, 0.02) 28%,
+    var(--cg-highlight-sheen) 0%,
+    var(--cg-overlay-1) 28%,
     transparent 55%
   );
   opacity: 0.9;
@@ -135,7 +135,7 @@
 .cg-glass--flat {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  background: rgba(255, 255, 255, 0.045);
+  background: var(--cg-overlay-2);
 }
 
 /* 玻璃面板内容区 */
@@ -194,7 +194,7 @@
 .cg-panel__action:hover {
   color: var(--cg-fg-primary);
   border-color: var(--cg-line-strong);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--cg-overlay-3);
 }
 
 /* ============================================================
@@ -272,7 +272,7 @@
   gap: 4px;
   padding: 5px;
   border-radius: var(--cg-radius-pill);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--cg-overlay-2);
   border: 1px solid var(--cg-line-hairline);
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
@@ -299,13 +299,13 @@
 
 .cg-segmented__item:hover {
   color: var(--cg-fg-primary);
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--cg-overlay-2);
 }
 
 /* 选中：浅灰实心，不加彩色。这是这套风格的克制之处 */
 .cg-segmented__item[aria-selected="true"],
 .cg-segmented__item.is-active {
-  background: rgba(255, 255, 255, 0.13);
+  background: var(--cg-overlay-5);
   border-color: var(--cg-glass-border);
   color: var(--cg-fg-primary);
   box-shadow: var(--cg-glass-inner-light), 0 2px 10px rgba(0, 0, 0, 0.3);
@@ -340,7 +340,7 @@
   font-size: var(--cg-text-xs);
   font-weight: var(--cg-weight-medium);
   letter-spacing: 0.02em;
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--cg-overlay-3);
   border: 1px solid var(--cg-line-soft);
   color: var(--cg-fg-secondary);
   white-space: nowrap;
@@ -446,11 +446,11 @@
 /* 路径流光：沿路径流动的高亮段 */
 .cg-route-flow {
   fill: none;
-  stroke: #ffffff;
+  stroke: var(--cg-viz-dot-stroke);
   stroke-width: 2;
   stroke-linecap: round;
   stroke-dasharray: 40 400;
-  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.8));
+  filter: drop-shadow(0 0 6px var(--cg-viz-glow));
   animation: cg-flow 4s linear infinite;
 }
 
@@ -462,19 +462,19 @@
 /* 站点圆点 */
 .cg-route-node {
   fill: var(--cg-surface-void);
-  stroke: rgba(255, 255, 255, 0.9);
+  stroke: var(--cg-viz-line);
   stroke-width: 1.5;
 }
 
 .cg-route-node--active {
-  fill: #ffffff;
-  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.9));
+  fill: var(--cg-viz-dot-stroke);
+  filter: drop-shadow(0 0 8px var(--cg-viz-glow));
 }
 
 /* 站点外环脉冲 */
 .cg-route-ring {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.5);
+  stroke: var(--cg-viz-line-dim);
   stroke-width: 1;
   transform-origin: center;
   animation: cg-ring 3s var(--cg-ease-out) infinite;
@@ -541,7 +541,7 @@
   height: auto;
   display: block;
   opacity: 0.5;
-  color: #ffffff;
+  color: var(--cg-fg-primary);
 }
 
 .cg-vehicle__art svg {
@@ -587,28 +587,28 @@
 /* 折线：细白线 */
 .cg-chart__line {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.85);
+  stroke: var(--cg-viz-line);
   stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
 }
 
-.cg-chart__line--dim { stroke: rgba(255, 255, 255, 0.28); }
+.cg-chart__line--dim { stroke: var(--cg-viz-line-dim); }
 
 /* 面积：极淡渐变，几乎看不出来但让线"站得住" */
 .cg-chart__area { fill: url(#cgAreaGrad); }
 
 /* 网格线：只留水平 */
 .cg-chart__grid {
-  stroke: rgba(255, 255, 255, 0.055);
+  stroke: var(--cg-viz-grid);
   stroke-width: 1;
   vector-effect: non-scaling-stroke;
 }
 
 /* 目标线：虚线 */
 .cg-chart__target {
-  stroke: rgba(255, 255, 255, 0.22);
+  stroke: var(--cg-viz-target);
   stroke-width: 1;
   stroke-dasharray: 3 5;
   vector-effect: non-scaling-stroke;
@@ -617,7 +617,7 @@
 /* 数据点 */
 .cg-chart__point {
   fill: var(--cg-surface-void);
-  stroke: #ffffff;
+  stroke: var(--cg-viz-dot-stroke);
   stroke-width: 1.5;
   vector-effect: non-scaling-stroke;
 }
@@ -628,7 +628,7 @@
 .cg-chart__axis {
   font-family: var(--cg-font-mono);
   font-size: 9px;
-  fill: rgba(242, 243, 242, 0.32);
+  fill: var(--cg-viz-axis);
   letter-spacing: 0.04em;
 }
 
@@ -657,8 +657,8 @@
   border-radius: 4px 4px 2px 2px;
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.72) 0%,
-    rgba(255, 255, 255, 0.18) 100%
+    var(--cg-viz-bar) 0%,
+    transparent 100%
   );
   min-height: 4px;
   transition: height var(--cg-duration-slow) var(--cg-ease-out);
@@ -671,15 +671,15 @@
   position: absolute;
   inset: 0 0 auto 0;
   height: 1px;
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--cg-viz-line);
   border-radius: 2px;
 }
 
 .cg-bars__bar--dim {
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.24) 0%,
-    rgba(255, 255, 255, 0.05) 100%
+    var(--cg-viz-bar-dim) 0%,
+    transparent 100%
   );
 }
 
@@ -715,16 +715,16 @@
 
 .cg-gauge__track {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.08);
+  stroke: var(--cg-overlay-4);
   stroke-width: 3;
 }
 
 .cg-gauge__value {
   fill: none;
-  stroke: #ffffff;
+  stroke: var(--cg-viz-line);
   stroke-width: 3;
   stroke-linecap: round;
-  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.45));
+  filter: drop-shadow(0 0 6px var(--cg-viz-glow));
   transition: stroke-dashoffset var(--cg-duration-cinema) var(--cg-ease-out);
 }
 
@@ -775,7 +775,7 @@
   transition: background var(--cg-duration-fast) var(--cg-ease-out);
 }
 
-.cg-table tbody tr:hover { background: rgba(255, 255, 255, 0.025); }
+.cg-table tbody tr:hover { background: var(--cg-overlay-1); }
 
 .cg-table td:first-child { color: var(--cg-fg-primary); }
 
@@ -785,17 +785,17 @@
 .cg-scroll {
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+  scrollbar-color: var(--cg-scroll-thumb) transparent;
 }
 
 .cg-scroll::-webkit-scrollbar { width: 4px; }
 .cg-scroll::-webkit-scrollbar-track { background: transparent; }
 .cg-scroll::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.16);
+  background: var(--cg-scroll-thumb);
   border-radius: 2px;
 }
 .cg-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.28);
+  background: var(--cg-scroll-thumb-hover);
 }
 
 /* 滚动渐隐遮罩 */
@@ -865,7 +865,7 @@
 
 .cg-nav__item.is-active {
   color: var(--cg-fg-primary);
-  border-bottom-color: rgba(255, 255, 255, 0.5);
+  border-bottom-color: var(--cg-line-strong);
 }
 
 /* 顶栏右侧 */
@@ -886,7 +886,7 @@
   gap: 4px;
   padding: 6px;
   border-radius: var(--cg-radius-pill);
-  background: rgba(255, 255, 255, 0.07);
+  background: var(--cg-overlay-4);
   border: 1px solid var(--cg-glass-border);
   box-shadow: var(--cg-glass-inner-light), var(--cg-glass-shadow);
   -webkit-backdrop-filter: blur(32px) saturate(1.5);
@@ -907,12 +907,12 @@
 }
 
 .cg-dock__btn:hover {
-  background: rgba(255, 255, 255, 0.10);
+  background: var(--cg-overlay-4);
   color: var(--cg-fg-primary);
 }
 
 .cg-dock__btn.is-active {
-  background: rgba(255, 255, 255, 0.15);
+  background: var(--cg-overlay-5);
   border-color: var(--cg-glass-border-strong);
   color: var(--cg-fg-primary);
   box-shadow: var(--cg-glass-inner-light);
@@ -937,10 +937,10 @@
   border: 1px solid transparent;
 }
 
-.cg-item:hover { background: rgba(255, 255, 255, 0.035); }
+.cg-item:hover { background: var(--cg-overlay-2); }
 
 .cg-item.is-active {
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--cg-overlay-3);
   border-color: var(--cg-line-hairline);
 }
 
@@ -970,7 +970,7 @@
   width: 100%;
   height: 2px;
   border-radius: 2px;
-  background: rgba(255, 255, 255, 0.10);
+  background: var(--cg-overlay-4);
   overflow: hidden;
 }
 
@@ -978,8 +978,8 @@
   height: 100%;
   border-radius: inherit;
   background: linear-gradient(90deg,
-    rgba(255, 255, 255, 0.45),
-    rgba(255, 255, 255, 0.95));
+    var(--cg-viz-line-dim),
+    var(--cg-viz-line));
   transition: width var(--cg-duration-slow) var(--cg-ease-out);
 }
 
@@ -997,13 +997,13 @@
   width: 9px;
   height: 6px;
   border-radius: 1px;
-  background: rgba(255, 255, 255, 0.16);
+  background: var(--cg-overlay-4);
   transition: all var(--cg-duration-base) var(--cg-ease-out);
 }
 
 .cg-ticks__tick.is-on {
   height: 14px;
-  background: rgba(255, 255, 255, 0.75);
+  background: var(--cg-viz-bar);
 }
 
 /* 铺满变体：需要刻度撑满容器宽度时用（如车辆卡底部） */

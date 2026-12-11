@@ -87,6 +87,12 @@ const App = (() => {
                 <span id="clock">${DEMO.NOW.time}</span>
               </span>
               <span class="wb-tag wb-tag--live" style="font-size:10px">双杰 已连接</span>
+              <button class="wb-icon-btn" id="themeToggle" title="切换亮/暗主题" aria-label="切换亮暗主题">
+                <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.3">
+                  <circle cx="7" cy="7" r="3.1"/>
+                  <path d="M7 1v1.6M7 11.4V13M1 7h1.6M11.4 7H13M2.8 2.8l1.1 1.1M10.1 10.1l1.1 1.1M11.2 2.8l-1.1 1.1M3.9 10.1l-1.1 1.1"/>
+                </svg>
+              </button>
             </div>
           </div>
           <div class="wb-scroll" id="scroll">
@@ -259,6 +265,22 @@ const App = (() => {
     document.getElementById("scrim").addEventListener("click", closeDrawer);
     document.getElementById("drawerClose").addEventListener("click", closeDrawer);
     document.getElementById("confirmScrim").addEventListener("click", closeConfirm);
+
+    /* 主题切换：写入 <html data-theme>，偏好存 localStorage */
+    const applyTheme = (t) => {
+      document.documentElement.setAttribute("data-theme", t);
+      try { localStorage.setItem("wb-theme", t); } catch (e) {}
+      const btn = document.getElementById("themeToggle");
+      if (btn) btn.title = t === "light" ? "切换到暗色" : "切换到亮色";
+    };
+    let savedTheme = "dark";
+    try { savedTheme = localStorage.getItem("wb-theme") || "dark"; } catch (e) {}
+    applyTheme(savedTheme);
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+      applyTheme(cur === "light" ? "dark" : "light");
+    });
+
     document.getElementById("logout").addEventListener("click", () => {
       confirm({
         title: "退出登录？",

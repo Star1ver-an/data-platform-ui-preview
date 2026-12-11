@@ -2,7 +2,127 @@
    场站数据交换平台 — 工作台外壳
    在 Cinema Glass 令牌之上叠加管理后台的密度与布局
    依赖：tokens/tokens.css, css/cinema-glass.css
+
+   双主题：<html data-theme="light"> 切换亮色
    ============================================================ */
+
+/* ---------- 工作台专用令牌（深色默认） ---------- */
+:root {
+  /* 外壳层：侧边栏与顶栏需要半透明叠在内容上，单独定义而非复用表面色 */
+  --wb-chrome-bg: rgba(10, 11, 12, 0.72);
+  --wb-topbar-bg: rgba(8, 9, 10, 0.50);
+
+  /* 主按钮：深色主题下是"白底黑字"的强对比 */
+  --wb-btn-primary-bg: rgba(255, 255, 255, 0.92);
+  --wb-btn-primary-bg-hover: #ffffff;
+  --wb-btn-primary-fg: #0a0b0c;
+
+  /* 交互态文字变亮（亮色主题下变为变深） */
+  --wb-hover-fg: #ffffff;
+
+  /* 表格 sticky 表头：必须不透明，否则滚动时透出下方内容 */
+  --wb-table-head-bg: #111314;
+
+  /* 抽屉与代码块：比页面底更深，形成"下沉"层级 */
+  --wb-drawer-bg: #0d0f10;
+  --wb-code-bg: #08090a;
+
+  /* 代码语法高亮 */
+  --wb-code-key: #8fb3c9;
+  --wb-code-str: #9ec9a0;
+  --wb-code-num: #d5c88f;
+
+  /* info 标签（蓝灰系，区别于 live/alert/amber） */
+  --wb-info-fg: #8fb3c9;
+  --wb-info-bg: rgba(143, 179, 201, 0.12);
+  --wb-info-border: rgba(143, 179, 201, 0.20);
+
+  /* 地图底：三段径向渐变的三个色阶 */
+  --wb-map-1: #0e1116;
+  --wb-map-2: #07080a;
+  --wb-map-3: #050506;
+
+  /* 地图站点标签底 */
+  --wb-marker-bg: rgba(8, 9, 10, 0.78);
+
+  /* 页面背景的环境光：深色下是暗绿/暗蓝雾，亮色下改成极淡的冷暖渐变 */
+  --wb-app-glow:
+    radial-gradient(ellipse 70% 60% at 72% -10%, rgba(46, 62, 56, 0.30), transparent 62%),
+    radial-gradient(ellipse 50% 50% at 8% 108%, rgba(40, 50, 66, 0.22), transparent 62%);
+
+  /* 遮罩与投影（亮色下要淡很多，否则像脏污） */
+  --wb-scrim: rgba(0, 0, 0, 0.55);
+  --wb-drawer-shadow: rgba(0, 0, 0, 0.80);
+  --wb-pill-shadow: rgba(0, 0, 0, 0.30);
+  --wb-toast-shadow: rgba(0, 0, 0, 0.70);
+
+  /* 地图地形色调 */
+  --wb-map-tint-1: rgba(52, 68, 54, 0.42);
+  --wb-map-tint-2: rgba(40, 52, 66, 0.40);
+
+  /* 登录页背景 */
+  --wb-login-bg:
+    radial-gradient(ellipse 52% 46% at 62% 34%, rgba(56, 72, 58, 0.42), transparent 66%),
+    radial-gradient(ellipse 44% 40% at 30% 72%, rgba(38, 50, 66, 0.40), transparent 62%),
+    radial-gradient(ellipse 130% 110% at 50% 50%, #0d1015 0%, #07080a 70%, #050506 100%);
+}
+
+/* ---------- 亮色主题覆盖 ---------- */
+[data-theme="light"] {
+  /* 外壳：亮色下用白色半透明，保留磨砂感 */
+  --wb-chrome-bg: rgba(255, 255, 255, 0.78);
+  --wb-topbar-bg: rgba(255, 255, 255, 0.62);
+
+  /* 主按钮反转为"深底白字"，在浅页面上才够醒目 */
+  --wb-btn-primary-bg: #16191d;
+  --wb-btn-primary-bg-hover: #05070a;
+  --wb-btn-primary-fg: #ffffff;
+
+  --wb-hover-fg: #000000;
+
+  --wb-table-head-bg: #f0f2f3;
+
+  /* 亮色下"下沉"要靠更灰而不是更黑 */
+  --wb-drawer-bg: #ffffff;
+  --wb-code-bg: #f7f8f9;
+
+  /* 语法高亮：亮底上压暗，保持可读 */
+  --wb-code-key: #1a5f8a;
+  --wb-code-str: #2d6a3f;
+  --wb-code-num: #8a6a1f;
+
+  --wb-info-fg: #1a5f8a;
+  --wb-info-bg: rgba(26, 95, 138, 0.08);
+  --wb-info-border: rgba(26, 95, 138, 0.18);
+
+  /* 地图：亮色下做成浅灰地形，仍是"卫星图"的语言但明度反转 */
+  --wb-map-1: #e8ecec;
+  --wb-map-2: #f2f5f5;
+  --wb-map-3: #fbfcfc;
+
+  /* 亮色地形色调必须极淡，否则会像一片脏污 */
+  --wb-map-tint-1: rgba(120, 150, 125, 0.16);
+  --wb-map-tint-2: rgba(110, 135, 160, 0.14);
+
+  --wb-marker-bg: rgba(255, 255, 255, 0.86);
+
+  /* 页面环境光：亮色下换成极淡的冷暖渐变 */
+  --wb-app-glow:
+    radial-gradient(ellipse 70% 60% at 72% -10%, rgba(150, 180, 170, 0.16), transparent 62%),
+    radial-gradient(ellipse 50% 50% at 8% 108%, rgba(160, 180, 205, 0.12), transparent 62%);
+
+  /* 遮罩与投影：亮色下要淡，否则像脏污 */
+  --wb-scrim: rgba(15, 23, 32, 0.30);
+  --wb-drawer-shadow: rgba(15, 23, 32, 0.18);
+  --wb-pill-shadow: rgba(15, 23, 32, 0.10);
+  --wb-toast-shadow: rgba(15, 23, 32, 0.16);
+
+  /* 登录页背景 */
+  --wb-login-bg:
+    radial-gradient(ellipse 52% 46% at 62% 34%, rgba(150, 180, 155, 0.30), transparent 66%),
+    radial-gradient(ellipse 44% 40% at 30% 72%, rgba(150, 170, 195, 0.26), transparent 62%),
+    radial-gradient(ellipse 130% 110% at 50% 50%, #eef1f1 0%, #f6f8f8 70%, #fdfdfd 100%);
+}
 
 /* ---------- 页面基底 ---------- */
 html, body { height: 100%; }
@@ -19,7 +139,7 @@ body {
 
 * { box-sizing: border-box; }
 
-::selection { background: rgba(255, 255, 255, 0.18); }
+::selection { background: var(--cg-overlay-6); }
 
 /* ---------- 外壳 ---------- */
 .wb {
@@ -34,9 +154,7 @@ body {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse 70% 60% at 72% -10%, rgba(46, 62, 56, 0.30), transparent 62%),
-    radial-gradient(ellipse 50% 50% at 8% 108%, rgba(40, 50, 66, 0.22), transparent 62%);
+  background: var(--wb-app-glow);
   z-index: 0;
 }
 
@@ -47,7 +165,7 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 0;
-  background: rgba(10, 11, 12, 0.72);
+  background: var(--wb-chrome-bg);
   border-right: 1px solid var(--cg-line-hairline);
   -webkit-backdrop-filter: blur(20px);
   backdrop-filter: blur(20px);
@@ -69,7 +187,7 @@ body {
   width: 22px;
   height: 22px;
   flex: none;
-  color: #fff;
+  color: var(--cg-fg-primary);
 }
 
 .wb-brand__name {
@@ -119,7 +237,7 @@ body {
 
 .wb-nav::-webkit-scrollbar { width: 4px; }
 .wb-nav::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--cg-overlay-5);
   border-radius: 2px;
 }
 
@@ -148,12 +266,12 @@ body {
 }
 
 .wb-nav-item:hover {
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--cg-overlay-2);
   color: var(--cg-fg-primary);
 }
 
 .wb-nav-item.is-active {
-  background: rgba(255, 255, 255, 0.072);
+  background: var(--cg-overlay-4);
   color: var(--cg-fg-primary);
   box-shadow: inset 0 0 0 1px var(--cg-line-hairline);
 }
@@ -166,7 +284,7 @@ body {
   bottom: 8px;
   width: 2px;
   border-radius: 2px;
-  background: rgba(255, 255, 255, 0.72);
+  background: var(--cg-viz-bar);
 }
 
 .wb-nav-item__no {
@@ -223,7 +341,7 @@ body {
   font-size: 10.5px;
   font-weight: 500;
   color: var(--cg-fg-primary);
-  background: rgba(255, 255, 255, 0.09);
+  background: var(--cg-overlay-4);
   border: 1px solid var(--cg-line-soft);
 }
 
@@ -259,7 +377,7 @@ body {
   gap: 16px;
   padding: 0 22px;
   border-bottom: 1px solid var(--cg-line-hairline);
-  background: rgba(8, 9, 10, 0.5);
+  background: var(--wb-topbar-bg);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
 }
@@ -304,10 +422,10 @@ body {
 .wb-scroll::-webkit-scrollbar { width: 6px; }
 .wb-scroll::-webkit-scrollbar-track { background: transparent; }
 .wb-scroll::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.13);
+  background: var(--cg-overlay-5);
   border-radius: 3px;
 }
-.wb-scroll::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.22); }
+.wb-scroll::-webkit-scrollbar-thumb:hover { background: var(--cg-overlay-6); }
 
 /* ---------- 页头 ---------- */
 .wb-page-head {
@@ -357,7 +475,7 @@ body {
   padding: 0 13px;
   border-radius: var(--cg-radius-sm);
   border: 1px solid var(--cg-line-soft);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--cg-overlay-2);
   color: var(--cg-fg-secondary);
   font-family: inherit;
   font-size: 12px;
@@ -370,7 +488,7 @@ body {
 }
 
 .wb-btn:hover {
-  background: rgba(255, 255, 255, 0.075);
+  background: var(--cg-overlay-4);
   border-color: var(--cg-line-mid);
   color: var(--cg-fg-primary);
 }
@@ -378,14 +496,14 @@ body {
 .wb-btn:active { transform: translateY(0.5px); }
 
 .wb-btn--primary {
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--wb-btn-primary-bg);
   border-color: transparent;
-  color: #0a0b0c;
+  color: var(--wb-btn-primary-fg);
 }
 
 .wb-btn--primary:hover {
-  background: #fff;
-  color: #060708;
+  background: var(--wb-btn-primary-bg-hover);
+  color: var(--wb-btn-primary-fg);
 }
 
 .wb-btn--ghost {
@@ -393,7 +511,7 @@ body {
   background: transparent;
 }
 
-.wb-btn--ghost:hover { background: rgba(255, 255, 255, 0.05); }
+.wb-btn--ghost:hover { background: var(--cg-overlay-2); }
 
 .wb-btn--sm { height: 26px; padding: 0 10px; font-size: 11.5px; }
 
@@ -417,7 +535,7 @@ body {
   padding: 0 10px;
   border-radius: var(--cg-radius-sm);
   border: 1px solid var(--cg-line-soft);
-  background: rgba(255, 255, 255, 0.035);
+  background: var(--cg-overlay-2);
   color: var(--cg-fg-primary);
   font-family: inherit;
   font-size: 12px;
@@ -431,8 +549,8 @@ body {
 
 .wb-input:focus,
 .wb-select:focus {
-  border-color: rgba(255, 255, 255, 0.32);
-  background: rgba(255, 255, 255, 0.055);
+  border-color: var(--cg-overlay-6);
+  background: var(--cg-overlay-3);
 }
 
 .wb-select {
@@ -445,7 +563,7 @@ body {
   cursor: pointer;
 }
 
-.wb-select option { background: #141617; color: var(--cg-fg-primary); }
+.wb-select option { background: var(--cg-surface-raised); color: var(--cg-fg-primary); }
 
 textarea.wb-input {
   height: auto;
@@ -525,7 +643,7 @@ textarea.wb-input {
   right: 10px;
   bottom: -1px;
   height: 1.5px;
-  background: rgba(255, 255, 255, 0.75);
+  background: var(--cg-viz-bar);
   border-radius: 2px;
 }
 
@@ -535,12 +653,12 @@ textarea.wb-input {
   color: var(--cg-fg-quaternary);
   padding: 1px 5px;
   border-radius: var(--cg-radius-pill);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--cg-overlay-3);
 }
 
 .wb-tab.is-active .wb-tab__count {
   color: var(--cg-fg-secondary);
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--cg-overlay-4);
 }
 
 /* ---------- 面板 ---------- */
@@ -623,12 +741,24 @@ textarea.wb-input {
   overflow: hidden;
 }
 
+/* 亮色下卡片是白底浮在浅灰页面上，需要明确的边界和阴影 */
+[data-theme="light"] .wb-kpi,
+[data-theme="light"] .wb-panel {
+  border-color: var(--cg-line-soft);
+  box-shadow: 0 1px 2px rgba(15, 23, 32, 0.04),
+              0 8px 24px -12px rgba(15, 23, 32, 0.10);
+}
+
+[data-theme="light"] .wb-kpi::after {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent);
+}
+
 .wb-kpi::after {
   content: "";
   position: absolute;
   inset: 0 0 auto 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+  background: linear-gradient(90deg, transparent, var(--cg-scroll-thumb), transparent);
 }
 
 .wb-kpi__label {
@@ -687,7 +817,7 @@ textarea.wb-input {
   font-weight: 400;
   letter-spacing: 0.01em;
   color: var(--cg-fg-secondary);
-  background: rgba(255, 255, 255, 0.055);
+  background: var(--cg-overlay-3);
   border: 1px solid var(--cg-line-hairline);
   white-space: nowrap;
   flex: none;
@@ -696,8 +826,10 @@ textarea.wb-input {
 .wb-tag--live { color: var(--cg-data-live); background: var(--cg-data-live-dim); border-color: rgba(74, 222, 128, 0.2); }
 .wb-tag--warn { color: var(--cg-data-amber); background: var(--cg-data-amber-dim); border-color: rgba(240, 161, 60, 0.2); }
 .wb-tag--bad  { color: var(--cg-data-alert); background: var(--cg-data-alert-dim); border-color: rgba(239, 68, 68, 0.2); }
-.wb-tag--info { color: #8fb3c9; background: rgba(143, 179, 201, 0.12); border-color: rgba(143, 179, 201, 0.2); }
-.wb-tag--mute { color: var(--cg-fg-quaternary); }
+.wb-tag--info { color: var(--wb-info-fg); background: var(--wb-info-bg); border-color: var(--wb-info-border); }
+/* mute 用 tertiary 而非 quaternary：quaternary 在亮色下太淡，
+   标签本身是"状态说明"，必须可读 */
+.wb-tag--mute { color: var(--cg-fg-tertiary); }
 .wb-tag--outline { background: transparent; }
 
 .wb-dot {
@@ -724,10 +856,10 @@ textarea.wb-input {
 .wb-table-wrap::-webkit-scrollbar { height: 7px; width: 7px; }
 .wb-table-wrap::-webkit-scrollbar-track { background: transparent; }
 .wb-table-wrap::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.14);
+  background: var(--cg-scroll-thumb);
   border-radius: 4px;
 }
-.wb-table-wrap::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.24); }
+.wb-table-wrap::-webkit-scrollbar-thumb:hover { background: var(--cg-overlay-6); }
 
 .wb-table {
   width: 100%;
@@ -740,7 +872,7 @@ textarea.wb-input {
   position: sticky;
   top: 0;
   z-index: 2;
-  background: #111314;
+  background: var(--wb-table-head-bg);
   text-align: left;
   font-weight: var(--cg-weight-medium);
   font-size: 10px;
@@ -764,8 +896,8 @@ textarea.wb-input {
 .wb-table tbody tr:last-child td { border-bottom: none; }
 
 .wb-table tbody tr { transition: background var(--cg-duration-fast) var(--cg-ease-out); }
-.wb-table tbody tr:hover { background: rgba(255, 255, 255, 0.028); }
-.wb-table tbody tr.is-selected { background: rgba(255, 255, 255, 0.05); }
+.wb-table tbody tr:hover { background: var(--cg-overlay-1); }
+.wb-table tbody tr.is-selected { background: var(--cg-overlay-2); }
 
 .wb-table td.is-num {
   text-align: right;
@@ -781,19 +913,19 @@ textarea.wb-input {
 .wb-table tfoot td {
   padding: 9px 12px;
   border-top: 1px solid var(--cg-line-soft);
-  background: rgba(255, 255, 255, 0.022);
+  background: var(--cg-overlay-1);
   font-size: 11.5px;
   color: var(--cg-fg-secondary);
   font-variant-numeric: tabular-nums;
 }
 
 .wb-table td.is-clickable { cursor: pointer; }
-.wb-table td.is-clickable:hover { color: #fff; text-decoration: underline; text-decoration-color: var(--cg-line-strong); text-underline-offset: 2px; }
+.wb-table td.is-clickable:hover { color: var(--wb-hover-fg); text-decoration: underline; text-decoration-color: var(--cg-line-strong); text-underline-offset: 2px; }
 
 /* 行内展开 */
 .wb-expand-row td {
   padding: 0 !important;
-  background: rgba(255, 255, 255, 0.018);
+  background: var(--cg-overlay-1);
   border-bottom: 1px solid var(--cg-line-hairline);
 }
 
@@ -826,7 +958,7 @@ textarea.wb-input {
   transition: opacity var(--cg-duration-fast) var(--cg-ease-out);
 }
 
-.wb-copy:hover { color: #fff; }
+.wb-copy:hover { color: var(--wb-hover-fg); }
 .wb-copy:hover::after { opacity: 1; }
 
 /* ---------- 时间线 ---------- */
@@ -876,7 +1008,7 @@ textarea.wb-input {
 .wb-tl-item--ok .wb-tl-item__dot { border-color: var(--cg-data-live); background: var(--cg-data-live-dim); }
 .wb-tl-item--warn .wb-tl-item__dot { border-color: var(--cg-data-amber); background: var(--cg-data-amber-dim); }
 .wb-tl-item--bad .wb-tl-item__dot { border-color: var(--cg-data-alert); background: var(--cg-data-alert-dim); }
-.wb-tl-item--now .wb-tl-item__dot { border-color: #fff; background: #fff; box-shadow: 0 0 0 3px rgba(255,255,255,.12); }
+.wb-tl-item--now .wb-tl-item__dot { border-color: var(--cg-fg-primary); background: var(--cg-fg-primary); box-shadow: 0 0 0 3px var(--cg-overlay-6); }
 
 .wb-tl-item__body { min-width: 0; }
 
@@ -937,7 +1069,7 @@ textarea.wb-input {
 
 /* 骨架屏 */
 .wb-skel {
-  background: linear-gradient(90deg, rgba(255,255,255,.045) 25%, rgba(255,255,255,.085) 37%, rgba(255,255,255,.045) 63%);
+  background: linear-gradient(90deg, var(--cg-overlay-4) 25%, var(--cg-overlay-6) 37%, var(--cg-overlay-4) 63%);
   background-size: 400% 100%;
   animation: wbShimmer 1.5s ease-in-out infinite;
   border-radius: 4px;
@@ -952,7 +1084,7 @@ textarea.wb-input {
 .wb-scrim {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.55);
+  background: var(--wb-scrim);
   -webkit-backdrop-filter: blur(2px);
   backdrop-filter: blur(2px);
   z-index: 80;
@@ -970,9 +1102,9 @@ textarea.wb-input {
   bottom: 0;
   width: 460px;
   max-width: 92vw;
-  background: #0d0f10;
+  background: var(--wb-drawer-bg);
   border-left: 1px solid var(--cg-line-soft);
-  box-shadow: -30px 0 80px -20px rgba(0, 0, 0, 0.8);
+  box-shadow: -30px 0 80px -20px var(--wb-drawer-shadow);
   z-index: 81;
   display: flex;
   flex-direction: column;
@@ -1036,7 +1168,7 @@ textarea.wb-input {
   transition: all var(--cg-duration-fast) var(--cg-ease-out);
 }
 
-.wb-icon-btn:hover { background: rgba(255,255,255,.07); color: var(--cg-fg-primary); }
+.wb-icon-btn:hover { background: var(--cg-overlay-3); color: var(--cg-fg-primary); }
 
 /* ---------- 描述列表 ---------- */
 .wb-dl {
@@ -1077,7 +1209,7 @@ textarea.wb-input {
 .wb .cg-segmented {
   padding: 3px;
   gap: 2px;
-  background: rgba(255, 255, 255, 0.035);
+  background: var(--cg-overlay-2);
 }
 
 .wb .cg-segmented__item {
@@ -1088,8 +1220,8 @@ textarea.wb-input {
 
 .wb .cg-segmented__item[aria-selected="true"],
 .wb .cg-segmented__item.is-active {
-  background: rgba(255, 255, 255, 0.115);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 1px 4px rgba(0,0,0,.3);
+  background: var(--cg-overlay-5);
+  box-shadow: inset 0 1px 0 var(--cg-highlight-top), 0 1px 4px var(--wb-pill-shadow);
 }
 
 /* ---------- 图表 ---------- */
@@ -1107,14 +1239,14 @@ textarea.wb-input {
 /* 指定高度的图表变体 */
 .wb-chart--fixed svg { height: 100%; }
 
-.wb-chart__grid { stroke: rgba(255,255,255,.055); stroke-width: 1; }
+.wb-chart__grid { stroke: var(--cg-viz-grid); stroke-width: 1; }
 .wb-chart__axis { font-family: var(--cg-font-mono); font-size: 9px; fill: rgba(242,243,242,.3); }
-.wb-chart__line { fill: none; stroke: rgba(255,255,255,.82); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.wb-chart__line--dim { stroke: rgba(255,255,255,.3); stroke-dasharray: 3 4; }
+.wb-chart__line { fill: none; stroke: var(--cg-viz-line); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.wb-chart__line--dim { stroke: var(--cg-viz-line-dim); stroke-dasharray: 3 4; }
 .wb-chart__area { fill: url(#wbArea); }
-.wb-chart__dot { fill: #0a0b0c; stroke: #fff; stroke-width: 1.6; }
-.wb-chart__bar { fill: rgba(255,255,255,.55); }
-.wb-chart__bar--alt { fill: rgba(255,255,255,.13); }
+.wb-chart__dot { fill: var(--cg-surface-void); stroke: var(--cg-viz-dot-stroke); stroke-width: 1.6; }
+.wb-chart__bar { fill: .55; }
+.wb-chart__bar--alt { fill: .13; }
 .wb-chart__bar--accent { fill: var(--cg-data-amber); }
 
 /* 图例 */
@@ -1140,7 +1272,7 @@ textarea.wb-input {
 .wb-progress {
   height: 3px;
   border-radius: 2px;
-  background: rgba(255,255,255,.09);
+  background: .09;
   overflow: hidden;
   width: 100%;
 }
@@ -1148,7 +1280,7 @@ textarea.wb-input {
 .wb-progress__fill {
   height: 100%;
   border-radius: inherit;
-  background: rgba(255, 255, 255, 0.7);
+  background: var(--cg-viz-bar);
 }
 
 .wb-progress__fill--warn { background: var(--cg-data-amber); }
@@ -1173,7 +1305,7 @@ textarea.wb-input {
 .wb-dist__bar {
   height: 5px;
   border-radius: 3px;
-  background: rgba(255,255,255,.075);
+  background: .075;
   overflow: hidden;
   min-width: 0;
 }
@@ -1181,7 +1313,7 @@ textarea.wb-input {
   display: block;
   height: 100%;
   border-radius: 3px;
-  background: rgba(255,255,255,.55);
+  background: .55;
   min-width: 1px;
 }
 .wb-dist__val { text-align: right; font-variant-numeric: tabular-nums; color: var(--cg-fg-primary); }
@@ -1196,9 +1328,9 @@ textarea.wb-input {
   border-radius: var(--cg-radius-md);
   overflow: hidden;
   background:
-    radial-gradient(ellipse 55% 50% at 58% 42%, rgba(52, 68, 54, 0.42), transparent 64%),
-    radial-gradient(ellipse 46% 40% at 34% 66%, rgba(40, 52, 66, 0.4), transparent 60%),
-    radial-gradient(ellipse 120% 100% at 50% 50%, #0e1116 0%, #07080a 72%, #050506 100%);
+    radial-gradient(ellipse 55% 50% at 58% 42%, var(--wb-map-tint-1), transparent 64%),
+    radial-gradient(ellipse 46% 40% at 34% 66%, var(--wb-map-tint-2), transparent 60%),
+    radial-gradient(ellipse 120% 100% at 50% 50%, var(--wb-map-1) 0%, var(--wb-map-2) 72%, var(--wb-map-3) 100%);
 }
 
 .wb-map::before {
@@ -1207,10 +1339,10 @@ textarea.wb-input {
   inset: 0;
   opacity: 0.45;
   background-image:
-    linear-gradient(rgba(255,255,255,.026) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.026) 1px, transparent 1px),
-    linear-gradient(rgba(255,255,255,.013) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.013) 1px, transparent 1px);
+    linear-gradient(var(--cg-line-soft) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cg-line-soft) 1px, transparent 1px),
+    linear-gradient(var(--cg-line-hairline) 1px, transparent 1px),
+    linear-gradient(90deg, var(--cg-line-hairline) 1px, transparent 1px);
   background-size: 140px 140px, 140px 140px, 28px 28px, 28px 28px;
 }
 
@@ -1218,7 +1350,7 @@ textarea.wb-input {
 
 .wb-map__path {
   fill: none;
-  stroke: rgba(255,255,255,.14);
+  stroke: var(--cg-data-route-dim);
   stroke-width: 1;
   stroke-dasharray: 3 5;
 }
@@ -1238,19 +1370,19 @@ textarea.wb-input {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 0 3px rgba(255,255,255,.14), 0 0 16px rgba(255,255,255,.5);
+  background: var(--wb-hover-fg);
+  box-shadow: 0 0 0 3px var(--cg-data-route-dim), 0 0 16px var(--cg-viz-bar);
   transition: box-shadow var(--cg-duration-fast) var(--cg-ease-out);
 }
 
 .wb-marker.is-active .wb-marker__pin {
-  box-shadow: 0 0 0 4px rgba(255,255,255,.22), 0 0 22px rgba(255,255,255,.7);
+  box-shadow: 0 0 0 4px .22, 0 0 22px .7;
 }
 
 .wb-marker__label {
   font-size: 10.5px;
   color: var(--cg-fg-secondary);
-  background: rgba(8, 9, 10, 0.78);
+  background: var(--wb-marker-bg);
   border: 1px solid var(--cg-line-hairline);
   padding: 2px 7px;
   border-radius: 3px;
@@ -1282,7 +1414,7 @@ textarea.wb-input {
   flex-direction: column;
   gap: 14px;
   min-width: 0;
-  background: rgba(255,255,255,.012);
+  background: .012;
 }
 
 .wb-split__right {
@@ -1298,8 +1430,8 @@ textarea.wb-input {
   font-family: var(--cg-font-mono);
   font-size: 11px;
   line-height: 1.75;
-  color: rgba(242, 243, 242, 0.62);
-  background: #08090a;
+  color: var(--cg-fg-secondary);
+  background: var(--wb-code-bg);
   border: 1px solid var(--cg-line-hairline);
   border-radius: var(--cg-radius-sm);
   padding: 12px 14px;
@@ -1309,9 +1441,9 @@ textarea.wb-input {
   tab-size: 2;
 }
 
-.wb-code .k { color: #8fb3c9; }
-.wb-code .s { color: #9ec9a0; }
-.wb-code .n { color: #d5c88f; }
+.wb-code .k { color: var(--wb-code-key); }
+.wb-code .s { color: var(--wb-code-str); }
+.wb-code .n { color: var(--wb-code-num); }
 .wb-code .c { color: rgba(242,243,242,.28); }
 
 /* JSON 编辑器 */
@@ -1321,7 +1453,7 @@ textarea.wb-input {
   border: 1px solid var(--cg-line-soft);
   border-radius: var(--cg-radius-sm);
   overflow: hidden;
-  background: #08090a;
+  background: var(--wb-code-bg);
 }
 
 .wb-json-gutter {
@@ -1334,7 +1466,7 @@ textarea.wb-input {
   color: var(--cg-fg-quaternary);
   user-select: none;
   overflow: hidden;
-  background: rgba(255,255,255,.014);
+  background: .014;
 }
 
 .wb-json-gutter span { display: block; padding-right: 9px; }
@@ -1342,7 +1474,7 @@ textarea.wb-input {
 .wb-json {
   border: none;
   background: transparent;
-  color: rgba(242, 243, 242, 0.72);
+  color: var(--cg-fg-secondary);
   font-family: var(--cg-font-mono);
   font-size: 11px;
   line-height: 1.75;
@@ -1388,15 +1520,16 @@ textarea.wb-input {
   padding: 9px 12px;
   border-radius: var(--cg-radius-sm);
   border: 1px solid var(--cg-line-hairline);
-  background: rgba(255, 255, 255, 0.025);
+  background: var(--cg-overlay-1);
   font-size: 11.5px;
   line-height: 1.6;
   color: var(--cg-fg-tertiary);
 }
 
-.wb-note--warn { border-color: rgba(240, 161, 60, 0.22); background: var(--cg-data-amber-dim); color: rgba(240,161,60,.82); }
-.wb-note--bad { border-color: rgba(239, 68, 68, 0.22); background: var(--cg-data-alert-dim); color: rgba(239,68,68,.85); }
-.wb-note--ok { border-color: rgba(74, 222, 128, 0.2); background: var(--cg-data-live-dim); color: rgba(74,222,128,.82); }
+/* 提示条用状态色令牌，不写死 rgba，否则亮色主题下浅底浅字 */
+.wb-note--warn { border-color: var(--cg-data-amber-dim); background: var(--cg-data-amber-dim); color: var(--cg-data-amber); }
+.wb-note--bad  { border-color: var(--cg-data-alert-dim); background: var(--cg-data-alert-dim); color: var(--cg-data-alert); }
+.wb-note--ok   { border-color: var(--cg-data-live-dim);  background: var(--cg-data-live-dim);  color: var(--cg-data-live); }
 
 .wb-note svg { flex: none; margin-top: 1px; }
 
@@ -1424,7 +1557,7 @@ textarea.wb-input {
   border: 1px solid var(--cg-line-soft);
   color: var(--cg-fg-primary);
   font-size: 12px;
-  box-shadow: 0 12px 32px -8px rgba(0,0,0,.7);
+  box-shadow: 0 12px 32px -8px var(--wb-toast-shadow);
   -webkit-backdrop-filter: blur(20px);
   backdrop-filter: blur(20px);
   animation: wbToastIn var(--cg-duration-base) var(--cg-ease-out);
@@ -1468,8 +1601,8 @@ textarea.wb-input {
   transition: all var(--cg-duration-fast) var(--cg-ease-out);
 }
 
-.wb-pager__btn:hover { background: rgba(255,255,255,.05); color: var(--cg-fg-primary); }
-.wb-pager__btn.is-active { background: rgba(255,255,255,.1); color: var(--cg-fg-primary); border-color: var(--cg-line-soft); }
+.wb-pager__btn:hover { background: .05; color: var(--cg-fg-primary); }
+.wb-pager__btn.is-active { background: var(--cg-highlight-top); color: var(--cg-fg-primary); border-color: var(--cg-line-soft); }
 .wb-pager__btn[disabled] { opacity: .3; pointer-events: none; }
 
 /* ---------- 图表工具（趋势图切换） ---------- */
@@ -1541,8 +1674,8 @@ textarea.wb-input {
 }
 
 .wb-period__item:last-child { border-right: none; }
-.wb-period__item:hover { background: rgba(255,255,255,.04); color: var(--cg-fg-secondary); }
-.wb-period__item.is-active { background: rgba(255,255,255,.09); color: var(--cg-fg-primary); }
+.wb-period__item:hover { background: .04; color: var(--cg-fg-secondary); }
+.wb-period__item.is-active { background: .09; color: var(--cg-fg-primary); }
 
 /* ---------- 响应式 ---------- */
 @media (max-width: 1280px) {

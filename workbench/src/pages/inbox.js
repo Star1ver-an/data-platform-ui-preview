@@ -235,7 +235,7 @@ const PAGE_SCHEDULE = (() => {
         const [stText, stKind] = stateMap[j.state];
         return `
         <div style="border-bottom:1px solid var(--cg-line-hairline)">
-          <div data-job="${i}" style="display:flex;align-items:center;gap:12px;padding:11px 16px;cursor:pointer;${isOpen ? "background:rgba(255,255,255,.024)" : ""}">
+          <div data-job="${i}" style="display:flex;align-items:center;gap:12px;padding:11px 16px;cursor:pointer;${isOpen ? "background:var(--cg-overlay-1)" : ""}">
             <span class="wb-tree-caret ${isOpen ? "is-open" : ""}" style="flex:none">${UI.icon.chevron}</span>
             <div style="flex:1 1 auto;min-width:0">
               <div style="display:flex;align-items:center;gap:8px">

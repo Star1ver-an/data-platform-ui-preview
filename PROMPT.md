@@ -124,7 +124,7 @@ colors: {
 
 ## 视觉规则（必须遵守，否则会跑偏）
 
-**1. 不用纯黑。** 最深 `#08090A`。纯黑会让玻璃失去层次。
+**1. 不用纯黑，也不用纯白。** 深色最深 `#08090A`；亮色最底 `#F4F5F6`。纯黑让玻璃失去层次，纯白让卡片没有边界。
 
 **2. 玻璃三件套。** 半透明白 + `backdrop-filter: blur()` + 内高光边（`inset 0 1px 0 rgba(255,255,255,.16)`）。缺了内高光边就像灰塑料。
 
@@ -139,6 +139,67 @@ colors: {
 **7. 表格表头要 sticky。** 长表横向滚动时表头必须跟着，否则读不了。
 
 **8. 数据缺失统一用「—」。** 不要留空，不要用 N/A。
+
+**9. 亮色主题的前景不透明度必须比深色高。** 深色底上 22% 的白刚好，白底上 22% 的黑几乎看不见。本项目里 quaternary 从 22% 提到了 60%。
+
+**10. 亮色下的状态色必须压暗。** Material 那种 `#4ADE80` 亮绿在白底上对比度不足 3:1。要压到 `#06663A` 这一级，才能保证标签文字在自色浅底上仍然可读。
+
+---
+
+## 如果要做亮色主题
+
+仓库里两套主题都有，直接照做即可：
+
+```html
+<html data-theme="light">
+```
+
+**不要手动改组件颜色**。组件 CSS 里没有硬编码颜色，全走 `var(--cg-*)`。切主题只换 `tokens.css` 里的令牌值。
+
+实现要点：
+
+1. **叠加层反向**。深色是 `rgba(255,255,255,x)`（叠白），亮色改成 `rgba(15,23,32,x)`（叠黑）。这是整套机制的核心，改这组（`--cg-overlay-1..6`）就能让所有组件自动反转明暗。
+2. **前景不透明度提高**。深色 22%/38%/62% → 亮色 60%/64%/80%。
+3. **状态色压暗**。绿 `#4ADE80`→`#06663A`，红 `#EF4444`→`#B3261E`，橙 `#F0A13C`→`#8A4A00`。
+4. **玻璃不透明度反转方向**。深色越强越透（2%→11%），亮色越强越实（78%→96%），因为亮色靠白卡片浮起而不是透出底色。
+5. **阴影改成冷灰**。`rgba(0,0,0,.72)` → `rgba(15,23,32,.10)`。亮色下重阴影会像脏污。
+6. **主按钮反色**。深色是白底黑字，亮色改成深底白字。
+7. **地图/实景底色反转**。深色是深灰地形，亮色是浅灰地形，但都保留"图上数据层"的语言。
+
+改完必须验证对比度。用这个检查脚本（在浏览器控制台跑）：
+
+```js
+const parse = c => c.match(/[\d.]+/g)?.map(Number);
+const comp = (f,b) => { const [r,g,bl,a=1]=f; return [r*a+b[0]*(1-a), g*a+b[1]*(1-a), bl*a+b[2]*(1-a)]; };
+const rel = c => { const s=c.map(v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)}); return .2126*s[0]+.7152*s[1]+.0722*s[2]; };
+const ratio = (a,b) => { const l1=rel(a),l2=rel(b),hi=Math.max(l1,l2),lo=Math.min(l1,l2); return (hi+.05)/(lo+.05); };
+let base = parse(getComputedStyle(document.body).backgroundColor).slice(0,3);
+const bad = [];
+(function walk(el){
+  const cs = getComputedStyle(el);
+  const txt = [...el.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent.trim()).join("");
+  if (txt.length >= 2) {
+    const fgRaw = parse(cs.color);
+    if (fgRaw) {
+      let chain = [], n = el;
+      while (n && n !== document.documentElement) {
+        const b = parse(getComputedStyle(n).backgroundColor);
+        if (b && b.length >= 3 && (b.length === 3 || b[3] > 0)) chain.push(b);
+        n = n.parentElement;
+      }
+      let bg = base;
+      for (let i = chain.length-1; i >= 0; i--) bg = comp(chain[i].length===4?chain[i]:[...chain[i],1], bg);
+      const fg = comp(fgRaw.length===4?fgRaw:[...fgRaw,1], bg);
+      const r = ratio(fg, bg), fs = parseFloat(cs.fontSize);
+      if (r < (fs >= 24 ? 3 : 4.5)) bad.push({ txt: txt.slice(0,20), ratio: +r.toFixed(2), color: cs.color });
+    }
+  }
+  [...el.children].forEach(walk);
+})(document.body);
+console.table(bad.sort((a,b)=>a.ratio-b.ratio).slice(0,20));
+```
+
+目标：`bad` 数组为空，或剩余项都是纯装饰元素（分隔符、图标旁的编号等）。
 
 ## 必须保留的东西
 
